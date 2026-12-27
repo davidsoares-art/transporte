@@ -1,0 +1,41 @@
+# Transportes
+
+App Android para andar de transportes públicos em Lisboa e na margem sul do Tejo. Não é oficial, é de código aberto e não comercial.
+
+**Estado:** protótipo 0.1.
+
+## O que faz
+
+- Mapa com estações de metro, comboio, metro de superfície e barco. As paragens de autocarro aparecem ao aproximar.
+- Próximas partidas ao tocar numa paragem, com tempo real quando existe.
+- Pesquisa de A para B por paragem, morada, ponto no mapa ou localização atual, com hora de partida ou de chegada.
+- Detalhe do trajeto e desenho no mapa.
+
+Operadores: Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa. A lista está em `data/Region.kt`; trajetos que usem outros operadores são retirados.
+
+Ainda não faz: guardar por tags e funcionar sem internet.
+
+## Compilar
+
+Precisa de JDK 17 ou mais recente e do Android SDK 37.1.
+
+```
+./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleRelease
+```
+
+## Antes de publicar
+
+As [regras do Transitous](https://transitous.org/api/) exigem código aberto, uso não comercial, atribuição visível e um contacto em cada pedido. Define o contacto em `gradle.properties`:
+
+```
+transitousContact=https://github.com/<conta>/<repositório>
+```
+
+Acima de cerca de 720 pesquisas de trajeto por dia, é preciso combinar com a equipa do Transitous. Falta também escolher a licença do código.
+
+## Dados e bibliotecas
+
+- Horários e trajetos: [Transitous](https://transitous.org/sources/), com o motor [MOTIS](https://github.com/motis-project/motis)
+- Mapa: [OpenFreeMap](https://openfreemap.org), © OpenMapTiles, dados © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright)
+- [MapLibre Native](https://github.com/maplibre/maplibre-native), Jetpack Compose, OkHttp

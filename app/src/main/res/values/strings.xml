@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Transportes</string>
+
+    <string name="from">De</string>
+    <string name="to">Para</string>
+    <string name="choose_origin">Escolher a origem</string>
+    <string name="choose_destination">Para onde vais?</string>
+    <string name="my_location">A minha localização</string>
+    <string name="use_my_location">Usar a minha localização</string>
+    <string name="swap">Trocar origem e destino</string>
+    <string name="search_hint">Paragem, morada ou local</string>
+    <string name="search_help">Escreve pelo menos 3 letras. Também podes tocar sem largar num ponto do mapa.</string>
+    <string name="no_results">Nada encontrado em Lisboa e margem sul.</string>
+    <string name="clear">Limpar</string>
+    <string name="back">Voltar</string>
+    <string name="close">Fechar</string>
+    <string name="retry">Tentar de novo</string>
+
+    <string name="error_network">Sem ligação ao serviço de horários. Verifica a internet e tenta de novo.</string>
+    <string name="error_server">O serviço de horários não respondeu bem. Tenta daqui a pouco.</string>
+    <string name="error_map">Não foi possível carregar o mapa.</string>
+    <string name="error_location">Não consegui obter a tua localização. Confirma se está ligada.</string>
+    <string name="error_location_permission">Sem permissão de localização. Escolhe a origem na pesquisa ou no mapa.</string>
+
+    <string name="stop">Paragem</string>
+    <string name="stop_code">Paragem %1$s</string>
+    <string name="point_on_map">Ponto no mapa</string>
+    <string name="from_here">Sair daqui</string>
+    <string name="go_here">Ir para aqui</string>
+    <string name="next_departures">Próximas partidas</string>
+    <string name="no_departures">Sem partidas previstas.</string>
+    <string name="now">agora</string>
+    <string name="in_minutes">%1$d min</string>
+    <string name="realtime">Tempo real</string>
+    <string name="cancelled">Suprimido</string>
+
+    <string name="leave_now">Sair agora</string>
+    <string name="depart_at">Partir às</string>
+    <string name="arrive_by">Chegar até às</string>
+    <string name="time_departure">Partida: %1$s</string>
+    <string name="time_arrival">Chegada: %1$s</string>
+    <string name="when_title">Quando?</string>
+    <string name="today">Hoje</string>
+    <string name="tomorrow">Amanhã</string>
+    <string name="pick_date">Data</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="routes">Trajetos</string>
+    <string name="no_routes">Não encontrei trajetos para esta hora. Experimenta outra hora ou outros pontos.</string>
+    <string name="earlier">Mais cedo</string>
+    <string name="later">Mais tarde</string>
+    <string name="direct_walk">Só a pé</string>
+    <plurals name="transfers">
+        <item quantity="one">%1$d transbordo</item>
+        <item quantity="many">%1$d transbordos</item>
+        <item quantity="other">%1$d transbordos</item>
+    </plurals>
+    <string name="no_transfers">Direto</string>
+    <string name="walk_minutes">%1$s a pé</string>
+    <string name="walk_to">A pé até %1$s</string>
+    <string name="towards">Direção %1$s</string>
+    <plurals name="ride_stops">
+        <item quantity="one">%1$d paragem</item>
+        <item quantity="many">%1$d paragens</item>
+        <item quantity="other">%1$d paragens</item>
+    </plurals>
+    <string name="get_off_at">Sair em %1$s</string>
+    <string name="platform">Cais %1$s</string>
+
+    <string name="mode_bus">Autocarro</string>
+    <string name="mode_tram">Elétrico ou metro de superfície</string>
+    <string name="mode_subway">Metro</string>
+    <string name="mode_rail">Comboio</string>
+    <string name="mode_ferry">Barco</string>
+
+    <string name="about">Sobre os dados</string>
+    <string name="about_text">Horários e trajetos: Transitous, com dados abertos da Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa.\n\nMapa: OpenFreeMap, OpenMapTiles e colaboradores do OpenStreetMap.\n\nEsta app não é oficial. Confirma as viagens importantes junto do operador.</string>
+    <string name="sources_link">Dados: Transitous</string>
+    <string name="open_sources">Ver fontes</string>
+</resources>

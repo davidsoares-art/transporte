@@ -1,0 +1,1526 @@
+{
+ "itineraries": [
+  {
+   "duration": 2700,
+   "startTime": "2026-12-27T17:56:00Z",
+   "endTime": "2026-12-27T18:41:00Z",
+   "transfers": 1,
+   "id": "ClghEFg5tMhWQ0ApN4lBYOVQIsAyHnB0LUNhcnJpcy1NZXRyb3BvbGl0YW5hXzMyMDA0NzkzHTo971ZDQEE3VIzzN1EiwEiwosXZBlCgpMXZBloEV0FMS2ABCtABCgQzMDIyElEyMDI2MTIyN18xNzo1NV9wdC1DYXJyaXMtTWV0cm9wb2xpdGFuYV9bUzNMV1ldW1lBMTVCXTMwMjJfMF8yXzE3MzBfMTc1OV8wX0ZFUl9ET00aHnB0LUNhcnJpcy1NZXRyb3BvbGl0YW5hXzMyMDA0NyEzHTo971ZDQCk3VIzzN1EiwDIecHQtQ2FycmlzLU1ldHJvcG9saXRhbmFfMzI3OTk4OUb11sBWVUNAQdU3MLlRXCLASKCkxdkGUICoxdkGWgNCVVNgAQqHARoecHQtQ2FycmlzLU1ldHJvcG9saXRhbmFfMzI3OTk4IUb11sBWVUNAKdU3MLlRXCLAMiRwdC1Db21ib2lvcy1kZS1Qb3J0dWdhbChDUClfOTRfMTcwODc5xsn9DkVVQ0BBPX0E/vBbIsBIgKjF2QZQ+KjF2QZaBFdBTEtgAXEAAAAAAADwPwrcAQoCSUMSNzIwMjYxMjI3XzE2OjQ5X3B0LUNvbWJvaW9zLWRlLVBvcnR1Z2FsKENQKV82OTRfMjAyNjEyMTMaJHB0LUNvbWJvaW9zLWRlLVBvcnR1Z2FsKENQKV85NF8xNzA4NyHGyf0ORVVDQCk9fQT+8FsiwDIkcHQtQ29tYm9pb3MtZGUtUG9ydHVnYWwoQ1ApXzk0XzMxMDM5OTYjg9xFYkNAQax14nK8MiLASOiqxdkGUJC1xdkGWg1SRUdJT05BTF9SQUlMYAFpAAAAAAAA8D9xAAAAAAAAAEAKZxokcHQtQ29tYm9pb3MtZGUtUG9ydHVnYWwoQ1ApXzk0XzMxMDM5ITYjg9xFYkNAKax14nK8MiLAOTXvOEVHYkNAQaabxCCwMiLASJC1xdkGULy3xdkGWgRXQUxLYAFpAAAAAAAAAEA=",
+   "legs": [
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "START",
+      "lat": 38.678,
+      "lon": -9.158,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T17:56:00Z",
+      "scheduledDeparture": "2026-12-27T17:56:00Z",
+      "vertexType": "NORMAL"
+     },
+     "to": {
+      "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+      "stopId": "pt-Carris-Metropolitana_320047",
+      "importance": 0.00017418016796000302,
+      "lat": 38.679176000000005,
+      "lon": -9.15863,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:00:00Z",
+      "scheduledArrival": "2026-12-27T18:00:00Z",
+      "stopCode": "320047",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "duration": 240,
+     "startTime": "2026-12-27T17:56:00Z",
+     "endTime": "2026-12-27T18:00:00Z",
+     "scheduledStartTime": "2026-12-27T17:56:00Z",
+     "scheduledEndTime": "2026-12-27T18:00:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "distance": 259.0,
+     "legGeometry": {
+      "points": "o{uwhA|o}mPiI}XSJGSqGpD??Yy@??{TfL??e@T??uAsE??kBfA??Yc@e@_@e@S??m@I{@Bw@PsDnB??yPzJk@\\??_B`A??k@fA??UdAKnA??nAxD??lCjHlFvQ",
+      "precision": 6,
+      "length": 39
+     }
+    },
+    {
+     "mode": "BUS",
+     "from": {
+      "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+      "stopId": "pt-Carris-Metropolitana_320047",
+      "importance": 0.00017418016796000302,
+      "lat": 38.679176000000005,
+      "lon": -9.15863,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:00:00Z",
+      "scheduledDeparture": "2026-12-27T18:00:00Z",
+      "stopCode": "320047",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "to": {
+      "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+      "stopId": "pt-Carris-Metropolitana_327998",
+      "importance": 0.0002842371759470552,
+      "lat": 38.66671000000001,
+      "lon": -9.180310999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:08:00Z",
+      "scheduledArrival": "2026-12-27T18:08:00Z",
+      "stopCode": "327998",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "duration": 480,
+     "startTime": "2026-12-27T18:00:00Z",
+     "endTime": "2026-12-27T18:08:00Z",
+     "scheduledStartTime": "2026-12-27T18:00:00Z",
+     "scheduledEndTime": "2026-12-27T18:08:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Costa da Caparica (Terminal)",
+     "tripFrom": {
+      "name": "Cacilhas (Terminal) P4",
+      "stopId": "pt-Carris-Metropolitana_320489",
+      "importance": 0.000593575241509825,
+      "lat": 38.68729,
+      "lon": -9.146747999999999,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T17:55:00Z",
+      "scheduledDeparture": "2026-12-27T17:55:00Z",
+      "stopCode": "320489",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "tripTo": {
+      "name": "COSTA CAPARICA (TORRE ARGOLAS) TER P1",
+      "stopId": "pt-Carris-Metropolitana_320637",
+      "importance": 0.0002470669278409332,
+      "lat": 38.6406,
+      "lon": -9.230325999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:40:00Z",
+      "scheduledArrival": "2026-12-27T18:40:00Z",
+      "stopCode": "320637",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "routeId": "pt-Carris-Metropolitana_[YA15B]3022_0",
+     "routeUrl": "",
+     "directionId": "1",
+     "routeColor": "c61d23",
+     "routeTextColor": "ffffff",
+     "routeType": 3,
+     "agencyName": "Carris Metropolitana",
+     "agencyUrl": "https://carrismetropolitana.pt",
+     "agencyFareUrl": "https://carrismetropolitana.pt/tarifarios",
+     "agencyId": "YA15B",
+     "tripId": "20261227_17:55_pt-Carris-Metropolitana_[S3LWY][YA15B]3022_0_2_1730_1759_0_FER_DOM",
+     "routeShortName": "3022",
+     "routeLongName": "Costa da Caparica (Terminal) - Cacilhas (Terminal)",
+     "tripShortName": "",
+     "displayName": "3022",
+     "cancelled": false,
+     "source": "pt_Carris-Metropolitana.gtfs.zip/stop_times.txt:8567565:8567601",
+     "intermediateStops": [
+      {
+       "name": "ALMADA (AV D NUNO ÁLVARES PEREIRA 56)",
+       "stopId": "pt-Carris-Metropolitana_320061",
+       "importance": 0.00020642542222049087,
+       "lat": 38.677443999999994,
+       "lon": -9.162829,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:01:00Z",
+       "departure": "2026-12-27T18:01:00Z",
+       "scheduledArrival": "2026-12-27T18:01:00Z",
+       "scheduledDeparture": "2026-12-27T18:01:00Z",
+       "stopCode": "320061",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "BUS"
+       ]
+      },
+      {
+       "name": "ALMADA (R D JOÃO CASTRO N78)",
+       "stopId": "pt-Carris-Metropolitana_320405",
+       "importance": 0.00014857228961773217,
+       "lat": 38.675630000000005,
+       "lon": -9.166987,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:03:00Z",
+       "departure": "2026-12-27T18:03:00Z",
+       "scheduledArrival": "2026-12-27T18:03:00Z",
+       "scheduledDeparture": "2026-12-27T18:03:00Z",
+       "stopCode": "320405",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "BUS"
+       ]
+      },
+      {
+       "name": "PRAGAL (R DIREITA PRAGAL N26)",
+       "stopId": "pt-Carris-Metropolitana_320407",
+       "importance": 7.404558709822595e-05,
+       "lat": 38.673813,
+       "lon": -9.169745,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:04:00Z",
+       "departure": "2026-12-27T18:04:00Z",
+       "scheduledArrival": "2026-12-27T18:04:00Z",
+       "scheduledDeparture": "2026-12-27T18:04:00Z",
+       "stopCode": "320407",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "BUS"
+       ]
+      },
+      {
+       "name": "PRAGAL (R DIREITA PRAGAL LTE 10)",
+       "stopId": "pt-Carris-Metropolitana_320290",
+       "importance": 0.0002634559932630509,
+       "lat": 38.673183,
+       "lon": -9.172504000000002,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:05:00Z",
+       "departure": "2026-12-27T18:05:00Z",
+       "scheduledArrival": "2026-12-27T18:05:00Z",
+       "scheduledDeparture": "2026-12-27T18:05:00Z",
+       "stopCode": "320290",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "BUS"
+       ]
+      },
+      {
+       "name": "PRAGAL (AVª TORRADO SILVA) FTE HOSPITAL G ORTA",
+       "stopId": "pt-Carris-Metropolitana_320291",
+       "importance": 0.00017312481941189617,
+       "lat": 38.67239800000001,
+       "lon": -9.175129,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:05:00Z",
+       "departure": "2026-12-27T18:05:00Z",
+       "scheduledArrival": "2026-12-27T18:05:00Z",
+       "scheduledDeparture": "2026-12-27T18:05:00Z",
+       "stopCode": "320291",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "BUS"
+       ]
+      }
+     ],
+     "legGeometry": {
+      "points": "ogxwhAj}~mP[kHf@vB~HnU~CnK~CnKf@bBf@bBfOfh@Rf@rNve@rDvLrDjMRz@RnAbBnFnA~CRRfOrb@Rf@bBvGbBnF~CnKf@nAjH~RjCjHrIjWz@~CrDvLjCbGbBfEz@~CjHrNf@f@bBnFzJbQz@z@bBrDSz@Sz@?z@?z@?nA?z@Rz@Rz@SbB?R{@fEcBvGoAnFwBfJSz@f@vBf@f@Rf@~CfErDzEz@bBf@f@jCrDf@z@vBjCbBbBzEjHz@nAjC~CvBjCnAvBR?JTKUvB~CRf@f@f@~CfERf@z@nAbBjCbBjCzEbGjCfEbVfYjHzJrDfEfEvGRRfJfOR?nAz@rDjHfEnKzJvVbBbGnFnUjHb[rDfOnAzEf@bBRbBbBfEz@bB?RSR?R?RS??R?R?R?R?R?R?RRR?R?RRR?RR??RR??RSnA?bB?rDRzEz@fERzERjCz@nFnAvLRbBRbBf@fEz@nFnAvGz@jHRnAf@jCRjCf@fEf@fERfEf@vGf@zERvBRnARzERrDRrDnAnPR~C?rDRvBRnARnARz@RbB?R?R?R?R?R?RRR?R?f@Rz@Rf@Rf@Rf@Rf@RRRRRRRRR??RR?RRR?Rz@Rf@?RRf@f@z@z@nAbBvB~CzEfEnFONNO?@dKxNlGxI|BhCtEvGbBbCrExGpBrCpv@jfAzF`IbInJRZtOtR~HdGlJdHlT~IdKbA|s@nNxGhAND`LbClEbA~Bp@zWvMbQvOzF~GfFdItC~FnCjGpBdGzFhR?nJ",
+      "precision": 6,
+      "length": 225
+     },
+     "bikesAllowed": false,
+     "wheelchairAccessible": "NOT_ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+      "stopId": "pt-Carris-Metropolitana_327998",
+      "importance": 0.0002842371759470552,
+      "lat": 38.66671000000001,
+      "lon": -9.180310999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:08:00Z",
+      "departure": "2026-12-27T18:08:00Z",
+      "scheduledArrival": "2026-12-27T18:08:00Z",
+      "scheduledDeparture": "2026-12-27T18:08:00Z",
+      "stopCode": "327998",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "BUS"
+      ]
+     },
+     "to": {
+      "name": "Pragal",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_17087",
+      "importance": 0.004573169630020857,
+      "lat": 38.66617000000001,
+      "lon": -9.179573,
+      "level": 1.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:10:00Z",
+      "scheduledArrival": "2026-12-27T18:10:00Z",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "REGIONAL_RAIL",
+       "TRAM"
+      ]
+     },
+     "duration": 120,
+     "startTime": "2026-12-27T18:08:00Z",
+     "endTime": "2026-12-27T18:10:00Z",
+     "scheduledStartTime": "2026-12-27T18:08:00Z",
+     "scheduledEndTime": "2026-12-27T18:10:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "cancelled": false,
+     "legGeometry": {
+      "points": "",
+      "precision": 6,
+      "length": 0
+     }
+    },
+    {
+     "mode": "REGIONAL_RAIL",
+     "from": {
+      "name": "Pragal",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_17087",
+      "importance": 0.004573169630020857,
+      "lat": 38.66617000000001,
+      "lon": -9.179573,
+      "level": 1.0,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:14:00Z",
+      "scheduledDeparture": "2026-12-27T18:14:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "REGIONAL_RAIL",
+       "TRAM"
+      ]
+     },
+     "to": {
+      "name": "Lisboa Oriente",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_31039",
+      "importance": 0.016423551365733147,
+      "lat": 38.767757,
+      "lon": -9.099094000000001,
+      "level": 2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:36:00Z",
+      "scheduledArrival": "2026-12-27T18:36:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "COACH",
+       "REGIONAL_RAIL",
+       "SUBURBAN"
+      ]
+     },
+     "duration": 1320,
+     "startTime": "2026-12-27T18:14:00Z",
+     "endTime": "2026-12-27T18:36:00Z",
+     "scheduledStartTime": "2026-12-27T18:14:00Z",
+     "scheduledEndTime": "2026-12-27T18:36:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Lisboa Oriente",
+     "tripFrom": {
+      "name": "Evora",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_83006",
+      "importance": 0.00031453726114705205,
+      "lat": 38.560474,
+      "lon": -7.9072185,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T16:49:00Z",
+      "scheduledDeparture": "2026-12-27T16:49:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "REGIONAL_RAIL"
+      ]
+     },
+     "tripTo": {
+      "name": "Lisboa Oriente",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_31039",
+      "importance": 0.016423551365733147,
+      "lat": 38.767757,
+      "lon": -9.099094000000001,
+      "level": 2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:36:00Z",
+      "scheduledArrival": "2026-12-27T18:36:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "COACH",
+       "REGIONAL_RAIL",
+       "SUBURBAN"
+      ]
+     },
+     "routeId": "pt-Comboios-de-Portugal(CP)_22-94_83006-94_31039",
+     "routeUrl": "",
+     "directionId": "0",
+     "routeType": 2,
+     "agencyName": "CP - Comboios de Portugal",
+     "agencyUrl": "http://www.cp.pt",
+     "agencyFareUrl": "",
+     "agencyId": "1094_CP",
+     "tripId": "20261227_16:49_pt-Comboios-de-Portugal(CP)_694_20261213",
+     "routeShortName": "IC",
+     "routeLongName": "",
+     "tripShortName": "694",
+     "displayName": "IC",
+     "cancelled": false,
+     "source": "pt_Comboios-de-Portugal(CP).gtfs.zip/stop_times.txt:3183:3194",
+     "intermediateStops": [
+      {
+       "name": "Sete Rios",
+       "stopId": "pt-Comboios-de-Portugal(CP)_94_66076",
+       "importance": 0.00862754974514246,
+       "lat": 38.740050000000004,
+       "lon": -9.16695,
+       "level": 1.0,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:23:00Z",
+       "departure": "2026-12-27T18:24:00Z",
+       "scheduledArrival": "2026-12-27T18:23:00Z",
+       "scheduledDeparture": "2026-12-27T18:24:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "REGIONAL_RAIL",
+        "SUBURBAN",
+        "BUS"
+       ]
+      },
+      {
+       "name": "Entrecampos",
+       "stopId": "pt-Comboios-de-Portugal(CP)_94_66050",
+       "importance": 0.007937409915030003,
+       "lat": 38.744679999999995,
+       "lon": -9.148574999999997,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:27:00Z",
+       "departure": "2026-12-27T18:28:00Z",
+       "scheduledArrival": "2026-12-27T18:27:00Z",
+       "scheduledDeparture": "2026-12-27T18:28:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "REGIONAL_RAIL",
+        "SUBURBAN"
+       ]
+      }
+     ],
+     "legGeometry": {
+      "points": "e}~vhA`|goPa[q`A}C_KkCiJsBeI}AmGU}@_EsP}I{YaLiYyM_XiCaEuK}PwGsIwCoDkD{D}DaEoDcDoEsD}FeEgGiEiOqJwE}CkDuBaE_C}SmKmLqEgJ{CyHuB_JsByI}AoHiAkI_AyKw@_J_@sGGcFGisBjFcqBtI}dCzMqdCvPuVvDou@tKqjGhz@eqP`{BclGby@qu@lKmx@pLsSjCyUzCqc@bEaDX{i@dCij@i@{i@iD{g@eIqL}BiEy@oTcEeg@mPyHwBuNyDqMyD{g@mOah@kOqMgEcMgHkOeKgCeBsAu@uPgImN_GaRkHaCy@kMgEeTaGyXsFuUkC}TeAaT_@mYRcRj@aHReGd@aSlAoQ`Bo[fEsNlAsNh@uNB}N[gLw@eLiAyVqEuWuHyRyI{C{AkDgBcD_BkVgPaSgQim@yi@iFwEq@o@eKeJ}@s@s@k@sEqDeI{FiPqJ{GgDyG{CmIcDuImCcJcCcJqB{B_@mF}@aJiAyLgAuLu@gj@qDwj@_EsPeBaQeCyPmDaBe@gEoAeZ_Jww@c]qaAmc@wYmJsJ}BsJoBwa@oHoPyCgQaDsPqDuPmE}HaCuXoIeBk@{]mLyOcHsPiJcOyJiHgFqF}DqWaRoMuIkZeRoPsJcYwO_a@aR_PsFwBu@cDw@cDy@cEu@gEk@yDe@wDYcEY}DMiDAmD?eEFsEPyEX}D\\{Dh@yEv@yDv@gEfAsF|AaEtAmDtAmEpBmCpAiJrEil@dZqFhC}FhC_E|A_DjAiC~@yC`AcCp@iEdAuCl@_Dl@iDf@mD^sE`@{EXaEJwEDyFA}DQqES}D[eD[kC]mDk@oDu@mDu@qD_AsDiAmEwAaE_B_EeByDoB}D}B_DoBmDcCgDyBcG_F{FwFoDyDuAyAsAcByEcGmEgGwGoKoOyZyF}MeAeCaKaZQq@oFkSuFgT_FmWqB}MQqAeBaOeBeVaAuQc@aHMmIBw[V{~@BcExA}eBBaEc@{q@DgE~@k~@h@}q@fAe^f@{]@}M[oR}BeZcDgT_GeWcDsJgAaDgP_^eUkh@Yq@wOg_@oUsb@yS_^oN_VwNuV{MeX_CgF_V}h@gJ{TmBoE}A_EmNc]kGaR{H{WoEgRa@sB{EsUeCmQqBiPiAmLWcCoAyP_AgQ_@oOe@aQu@_XgBkn@UsIgA_a@k@yTGqBk@kUEwAm@eUiGq|BK_EC}@]gMoEubBgB}k@W}L[uMi@aQc@wNWmIWaHa@sI[kGMiCS{DKmCKcDiC}_Ao@gT}@oTy@sO[oGWsGW{GUeIw@wXYyJWyKaFqjBc@e[I{I@oFFqFH}ERyIdA{OzAsOt@wH|EyZzEaShFkQrG}QdHaRrLy[pHqRbH}QjEeL~@eCdX}s@`Ne_@hC{G|A_EpBeEzBgE~D}HvMaXjBcFpCqH|CaI|DeJhEuIpIiPdHaKvKyNlAiAvMyLxRuQlG_Gdd@a^vAyAdFiFhNcPfQaS|b@gl@~RsXnG}In_@}h@hIcMxJoOzL}TbNeYlCmGfLyYhCkIdByFbHaU~F_Xn@yClCiNxAqIvC{WhB}]ZkUOiUYuMg@_NeCg]aCeS_D}SeEuSmHoZkJ{YyOga@eAiCiBoEoTai@cVwl@}BeEqLcWgFwJ_FmIcJsNwJcNiOwQg`@w]_p@qf@{j@mb@yC{Bkc@m\\oDmCea@q[cSiLyYaKesAye@sBm@wP_FyoAy]yoAw]mHqBytAe_@_l@sOap@oN}\\eFcnAaOqu@kJgZeDyDc@sN}Agd@eCazBcJuJa@yu@}CoJa@o}AoGmJa@gdAgEyAIgDOeFUkNy@sMeAmNsAgNyAyGcA{OeB}Da@gN_Bs`@qEaPgB_NsAuNoAgPoAeLu@kDUkHc@yFM{ViA_^sAkNk@_AEm`A}D",
+      "precision": 6,
+      "length": 466
+     },
+     "bikesAllowed": false,
+     "wheelchairAccessible": "NOT_ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "Lisboa Oriente",
+      "stopId": "pt-Comboios-de-Portugal(CP)_94_31039",
+      "importance": 0.016423551365733147,
+      "lat": 38.767757,
+      "lon": -9.099094000000001,
+      "level": 2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:36:00Z",
+      "departure": "2026-12-27T18:36:00Z",
+      "scheduledArrival": "2026-12-27T18:36:00Z",
+      "scheduledDeparture": "2026-12-27T18:36:00Z",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "COACH",
+       "REGIONAL_RAIL",
+       "SUBURBAN"
+      ]
+     },
+     "to": {
+      "name": "END",
+      "lat": 38.7678,
+      "lon": -9.099,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:41:00Z",
+      "scheduledArrival": "2026-12-27T18:41:00Z",
+      "vertexType": "NORMAL"
+     },
+     "duration": 300,
+     "startTime": "2026-12-27T18:36:00Z",
+     "endTime": "2026-12-27T18:41:00Z",
+     "scheduledStartTime": "2026-12-27T18:36:00Z",
+     "scheduledEndTime": "2026-12-27T18:41:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "distance": 314.0,
+     "legGeometry": {
+      "points": "}ge}hAfvjjPvlAbFf@D^HXJTLRRBFq@^?H??_Kc@??A`@uBI@a@??oa@cB??uES??[A??s@E??BaB??J_E??BcB??]A??AH??EH??GB??G@??GA??GG??CI??AI??]C??wAG??wES??sJa@",
+      "precision": 6,
+      "length": 56
+     }
+    }
+   ]
+  },
+  {
+   "duration": 3060,
+   "startTime": "2026-12-27T18:06:00Z",
+   "endTime": "2026-12-27T18:57:00Z",
+   "transfers": 3,
+   "id": "ClchEFg5tMhWQ0ApN4lBYOVQIsAyHXB0LU1ldHJvLVRyYW5zcG9ydGVzLWRvLVN1bF80ObCPTl35VkNAQRanWguzUCLASIinxdkGUPioxdkGWgRXQUxLYAEKsgEKATESNzIwMjYxMjI3XzE3OjU2X3B0LU1ldHJvLVRyYW5zcG9ydGVzLWRvLVN1bF8xXzBfMHxET018MzUaHXB0LU1ldHJvLVRyYW5zcG9ydGVzLWRvLVN1bF80IbCPTl35VkNAKRanWguzUCLAMh1wdC1NZXRyby1UcmFuc3BvcnRlcy1kby1TdWxfMTmyLm6jAVhDQEEE+dnIdUsiwEj4qMXZBlCkq8XZBloEVFJBTWABCm8aHXB0LU1ldHJvLVRyYW5zcG9ydGVzLWRvLVN1bF8xIbIubqMBWENAKQT52ch1SyLAMhZwdC1UcmFuc3Rlam8tU29mbHVzYV82OfLSTWIQWENAQbGd76fGSyLASKSrxdkGUJysxdkGWgRXQUxLYAEKngEKAkNBEi8yMDI2MTIyN18xODoyMF9wdC1UcmFuc3Rlam8tU29mbHVzYV8wNTA2QTE4MjBEMxoWcHQtVHJhbnN0ZWpvLVNvZmx1c2FfNiHy0k1iEFhDQCmxne+nxksiwDIWcHQtVHJhbnN0ZWpvLVNvZmx1c2FfNTkL16NwPVpDQEHRItv5fkoiwEjQrcXZBlCwscXZBloFRkVSUllgAQpkGhZwdC1UcmFuc3Rlam8tU29mbHVzYV81IQvXo3A9WkNAKdEi2/l+SiLAMhJwdC1NZXRyby1MaXNib2FfQ1M5RfgXQWNaQ0BBc/G3PUFKIsBIsLHF2QZQqLLF2QZaBFdBTEtgAQq4AQoCVmQSRzIwMjYxMjI3XzE4OjMwX3B0LU1ldHJvLUxpc2JvYV9JMl8yMTA5MjAyNl9DX0MzOV9DU19JMi1DUy10VEVfMTdfMjUuQzMxGhJwdC1NZXRyby1MaXNib2FfQ1MhRfgXQWNaQ0Apc/G3PUFKIsAyEnB0LU1ldHJvLUxpc2JvYV9BUjmBt0CC4l1DQEE41O/C1kQiwEiossXZBlCItsXZBloGU1VCV0FZYAFxAAAAAAAAAMAKcxoScHQtTWV0cm8tTGlzYm9hX0FSIYG3QILiXUNAKTjU78LWRCLAMhNwdC1NZXRyby1MaXNib2FfQU0zOQDoMF9eXkNAQfKzkeumRCLASIi2xdkGULS4xdkGWgRXQUxLYAFpAAAAAAAAAMBxAAAAAAAAAMAKvwEKAlZtEkQyMDI2MTIyN18xODo0MF9wdC1NZXRyby1MaXNib2FfSTJfMjEwOTIwMjZfRF9EMzFfSTItU1MyLXRBUF8xNF82LkQzMBoTcHQtTWV0cm8tTGlzYm9hX0FNMyEA6DBfXl5DQCnys5HrpkQiwDIScHQtTWV0cm8tTGlzYm9hX09SOSNQ/YNIYkNAQa0tPC8VMyLASPC4xdkGUMi9xdkGWgZTVUJXQVlgAWkAAAAAAAAAwHEAAAAAAAAQwApVGhJwdC1NZXRyby1MaXNib2FfT1IhI1D9g0hiQ0AprS08LxUzIsA5Ne84RUdiQ0BBppvEILAyIsBIyL3F2QZQ/L7F2QZaBFdBTEtgAWkAAAAAAAAQwA==",
+   "legs": [
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "START",
+      "lat": 38.678,
+      "lon": -9.158,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:06:00Z",
+      "scheduledDeparture": "2026-12-27T18:06:00Z",
+      "vertexType": "NORMAL"
+     },
+     "to": {
+      "name": "S. João Baptista",
+      "stopId": "pt-Metro-Transportes-do-Sul_4",
+      "importance": 0.00035996150108985603,
+      "lat": 38.679485,
+      "lon": -9.157616,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:10:00Z",
+      "scheduledArrival": "2026-12-27T18:10:00Z",
+      "stopCode": "4",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "TRAM"
+      ]
+     },
+     "duration": 240,
+     "startTime": "2026-12-27T18:06:00Z",
+     "endTime": "2026-12-27T18:10:00Z",
+     "scheduledStartTime": "2026-12-27T18:06:00Z",
+     "scheduledEndTime": "2026-12-27T18:10:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "distance": 234.0,
+     "legGeometry": {
+      "points": "o{uwhA|o}mPiI}XSJGSqGpD??Yy@??{TfL??e@T??uAsE??kBfA??Yc@e@_@e@S??m@I{@Bw@PsDnB??yPzJk@\\??UaA??WaA??c@V??aAj@??{@b@??g@X??cFkP",
+      "precision": 6,
+      "length": 41
+     }
+    },
+    {
+     "mode": "TRAM",
+     "from": {
+      "name": "S. João Baptista",
+      "stopId": "pt-Metro-Transportes-do-Sul_4",
+      "importance": 0.00035996150108985603,
+      "lat": 38.679485,
+      "lon": -9.157616,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:10:00Z",
+      "scheduledDeparture": "2026-12-27T18:10:00Z",
+      "stopCode": "4",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM"
+      ]
+     },
+     "to": {
+      "name": "Cacilhas",
+      "stopId": "pt-Metro-Transportes-do-Sul_1",
+      "importance": 0.0007900187629275024,
+      "lat": 38.68755,
+      "lon": -9.147382999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:15:00Z",
+      "scheduledArrival": "2026-12-27T18:15:00Z",
+      "stopCode": "1",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "duration": 300,
+     "startTime": "2026-12-27T18:10:00Z",
+     "endTime": "2026-12-27T18:15:00Z",
+     "scheduledStartTime": "2026-12-27T18:10:00Z",
+     "scheduledEndTime": "2026-12-27T18:15:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Cacilhas",
+     "tripFrom": {
+      "name": "Corroios",
+      "stopId": "pt-Metro-Transportes-do-Sul_13",
+      "importance": 0.004255520645529032,
+      "lat": 38.63712,
+      "lon": -9.150989000000001,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T17:56:00Z",
+      "scheduledDeparture": "2026-12-27T17:56:00Z",
+      "stopCode": "13",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "REGIONAL_RAIL",
+       "TRAM"
+      ]
+     },
+     "tripTo": {
+      "name": "Cacilhas",
+      "stopId": "pt-Metro-Transportes-do-Sul_1",
+      "importance": 0.0007900187629275024,
+      "lat": 38.68755,
+      "lon": -9.147382999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:15:00Z",
+      "scheduledArrival": "2026-12-27T18:15:00Z",
+      "stopCode": "1",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "routeId": "pt-Metro-Transportes-do-Sul_1_0",
+     "routeUrl": "",
+     "directionId": "0",
+     "routeColor": "00a3e8",
+     "routeTextColor": "ffffff",
+     "routeType": 0,
+     "agencyName": "Metro Transportes do Sul",
+     "agencyUrl": "https://mts.pt/",
+     "agencyFareUrl": "https://mts.pt/tarifarios/",
+     "agencyId": "16",
+     "tripId": "20261227_17:56_pt-Metro-Transportes-do-Sul_1_0_0|DOM|35",
+     "routeShortName": "1",
+     "routeLongName": "Corroios - Cacilhas",
+     "tripShortName": "",
+     "displayName": "1",
+     "cancelled": false,
+     "source": "pt_Metro-Transportes-do-Sul.gtfs.zip/stop_times.txt:8599:8611",
+     "intermediateStops": [
+      {
+       "name": "Gil Vicente",
+       "stopId": "pt-Metro-Transportes-do-Sul_3",
+       "importance": 0.00035996150108985603,
+       "lat": 38.682495,
+       "lon": -9.152277999999999,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:12:00Z",
+       "departure": "2026-12-27T18:12:00Z",
+       "scheduledArrival": "2026-12-27T18:12:00Z",
+       "scheduledDeparture": "2026-12-27T18:12:00Z",
+       "stopCode": "3",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "TRAM"
+       ]
+      },
+      {
+       "name": "25 de Abril",
+       "stopId": "pt-Metro-Transportes-do-Sul_2",
+       "importance": 0.00035996150108985603,
+       "lat": 38.684353,
+       "lon": -9.149702,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:13:00Z",
+       "departure": "2026-12-27T18:13:00Z",
+       "scheduledArrival": "2026-12-27T18:13:00Z",
+       "scheduledDeparture": "2026-12-27T18:13:00Z",
+       "stopCode": "2",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "TRAM"
+       ]
+      }
+     ],
+     "legGeometry": {
+      "points": "yzxwhA~}|mPTSiGqSu@iCcVmt@wI{Qe@aAkKqTu@}Awr@yyA_Uud@gLsVkFaK{F{JgIuKkBkCm@{@uJcNsJeNu@_AOUeAwAmSe[aKqN_IkK{Yib@yKuQyGgM_HwNkHwRcG{QoDgOoCcOwBaQ}AsO{AaYcAgSOgDMiC?YGsAWkAMqAsAgEiBwC_DyAwBa@{CKu@EsFQ}BE{EBiF^{Ez@}EjBgVbN}BjAcLfGsAv@sAf@uA^iATuAHgBFoDLsNd@sSn@?h@",
+      "precision": 6,
+      "length": 68
+     },
+     "bikesAllowed": true,
+     "wheelchairAccessible": "ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "Cacilhas",
+      "stopId": "pt-Metro-Transportes-do-Sul_1",
+      "importance": 0.0007900187629275024,
+      "lat": 38.68755,
+      "lon": -9.147382999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:15:00Z",
+      "departure": "2026-12-27T18:15:00Z",
+      "scheduledArrival": "2026-12-27T18:15:00Z",
+      "scheduledDeparture": "2026-12-27T18:15:00Z",
+      "stopCode": "1",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "to": {
+      "name": "Cacilhas",
+      "stopId": "pt-Transtejo-Soflusa_6",
+      "importance": 0.0007900187629275024,
+      "lat": 38.688,
+      "lon": -9.147999999999998,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:17:00Z",
+      "scheduledArrival": "2026-12-27T18:17:00Z",
+      "stopCode": "6",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "duration": 120,
+     "startTime": "2026-12-27T18:15:00Z",
+     "endTime": "2026-12-27T18:17:00Z",
+     "scheduledStartTime": "2026-12-27T18:15:00Z",
+     "scheduledEndTime": "2026-12-27T18:17:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "cancelled": false,
+     "legGeometry": {
+      "points": "",
+      "precision": 6,
+      "length": 0
+     }
+    },
+    {
+     "mode": "FERRY",
+     "from": {
+      "name": "Cacilhas",
+      "stopId": "pt-Transtejo-Soflusa_6",
+      "importance": 0.0007900187629275024,
+      "lat": 38.688,
+      "lon": -9.147999999999998,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:20:00Z",
+      "scheduledDeparture": "2026-12-27T18:20:00Z",
+      "stopCode": "6",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NOT_ALLOWED",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "to": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Transtejo-Soflusa_5",
+      "importance": 0.0006548634264618158,
+      "lat": 38.705000000000005,
+      "lon": -9.1455,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:28:00Z",
+      "scheduledArrival": "2026-12-27T18:28:00Z",
+      "stopCode": "5",
+      "vertexType": "TRANSIT",
+      "pickupType": "NOT_ALLOWED",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "FERRY"
+      ]
+     },
+     "duration": 480,
+     "startTime": "2026-12-27T18:20:00Z",
+     "endTime": "2026-12-27T18:28:00Z",
+     "scheduledStartTime": "2026-12-27T18:20:00Z",
+     "scheduledEndTime": "2026-12-27T18:28:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Cais do Sodré",
+     "tripFrom": {
+      "name": "Cacilhas",
+      "stopId": "pt-Transtejo-Soflusa_6",
+      "importance": 0.0007900187629275024,
+      "lat": 38.688,
+      "lon": -9.147999999999998,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:20:00Z",
+      "scheduledDeparture": "2026-12-27T18:20:00Z",
+      "stopCode": "6",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NOT_ALLOWED",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "TRAM",
+       "FERRY"
+      ]
+     },
+     "tripTo": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Transtejo-Soflusa_5",
+      "importance": 0.0006548634264618158,
+      "lat": 38.705000000000005,
+      "lon": -9.1455,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:28:00Z",
+      "scheduledArrival": "2026-12-27T18:28:00Z",
+      "stopCode": "5",
+      "vertexType": "TRANSIT",
+      "pickupType": "NOT_ALLOWED",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "FERRY"
+      ]
+     },
+     "routeId": "pt-Transtejo-Soflusa_5_0",
+     "routeUrl": "",
+     "directionId": "0",
+     "routeColor": "fab900",
+     "routeTextColor": "000000",
+     "routeType": 4,
+     "agencyName": "TTSL - Transtejo Soflusa",
+     "agencyUrl": "https://ttsl.pt",
+     "agencyFareUrl": "https://ttsl.pt/passageiros/tarifario/",
+     "agencyId": "4",
+     "tripId": "20261227_18:20_pt-Transtejo-Soflusa_0506A1820D3",
+     "routeShortName": "CA",
+     "routeLongName": "Cacilhas - Cais do Sodré",
+     "tripShortName": "",
+     "displayName": "CA",
+     "cancelled": false,
+     "source": "pt_Transtejo-Soflusa.gtfs.zip/stop_times.txt:1260:1261",
+     "intermediateStops": [],
+     "legGeometry": {
+      "points": "_oixhA~djmPgaF}fAy|LmgA{hGuAq{BeH",
+      "precision": 6,
+      "length": 5
+     },
+     "bikesAllowed": true,
+     "wheelchairAccessible": "ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Transtejo-Soflusa_5",
+      "importance": 0.0006548634264618158,
+      "lat": 38.705000000000005,
+      "lon": -9.1455,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:28:00Z",
+      "departure": "2026-12-27T18:28:00Z",
+      "scheduledArrival": "2026-12-27T18:28:00Z",
+      "scheduledDeparture": "2026-12-27T18:28:00Z",
+      "stopCode": "5",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "FERRY"
+      ]
+     },
+     "to": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Metro-Lisboa_CS",
+      "importance": 0.006491991691291332,
+      "lat": 38.706154000000005,
+      "lon": -9.145029,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:30:00Z",
+      "scheduledArrival": "2026-12-27T18:30:00Z",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "SUBURBAN",
+       "SUBWAY",
+       "BUS"
+      ]
+     },
+     "duration": 120,
+     "startTime": "2026-12-27T18:28:00Z",
+     "endTime": "2026-12-27T18:30:00Z",
+     "scheduledStartTime": "2026-12-27T18:28:00Z",
+     "scheduledEndTime": "2026-12-27T18:30:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "cancelled": false,
+     "legGeometry": {
+      "points": "",
+      "precision": 6,
+      "length": 0
+     }
+    },
+    {
+     "mode": "SUBWAY",
+     "from": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Metro-Lisboa_CS",
+      "importance": 0.006491991691291332,
+      "lat": 38.706154000000005,
+      "lon": -9.145029,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:30:00Z",
+      "scheduledDeparture": "2026-12-27T18:30:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBURBAN",
+       "SUBWAY",
+       "BUS"
+      ]
+     },
+     "to": {
+      "name": "Arroios",
+      "stopId": "pt-Metro-Lisboa_AR",
+      "importance": 0.002551683457568288,
+      "lat": 38.733475000000006,
+      "lon": -9.134450999999999,
+      "level": -2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:38:00Z",
+      "scheduledArrival": "2026-12-27T18:38:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "duration": 480,
+     "startTime": "2026-12-27T18:30:00Z",
+     "endTime": "2026-12-27T18:38:00Z",
+     "scheduledStartTime": "2026-12-27T18:30:00Z",
+     "scheduledEndTime": "2026-12-27T18:38:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Telheiras",
+     "tripFrom": {
+      "name": "Cais do Sodré",
+      "stopId": "pt-Metro-Lisboa_CS",
+      "importance": 0.006491991691291332,
+      "lat": 38.706154000000005,
+      "lon": -9.145029,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:30:00Z",
+      "scheduledDeparture": "2026-12-27T18:30:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBURBAN",
+       "SUBWAY",
+       "BUS"
+      ]
+     },
+     "tripTo": {
+      "name": "Telheiras",
+      "stopId": "pt-Metro-Lisboa_TE",
+      "importance": 0.002551683457568288,
+      "lat": 38.76036500000001,
+      "lon": -9.166056000000001,
+      "level": 0.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:49:00Z",
+      "scheduledArrival": "2026-12-27T18:49:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "routeId": "pt-Metro-Lisboa_C",
+     "routeUrl": "",
+     "directionId": "0",
+     "routeColor": "00cc99",
+     "routeTextColor": "000000",
+     "routeType": 1,
+     "agencyName": "Metropolitano de Lisboa, E.P.E.",
+     "agencyUrl": "https://www.metrolisboa.pt",
+     "agencyFareUrl": "https://www.metrolisboa.pt/comprar/",
+     "agencyId": "ML",
+     "tripId": "20261227_18:30_pt-Metro-Lisboa_I2_21092026_C_C39_CS_I2-CS-tTE_17_25.C31",
+     "routeShortName": "Vd",
+     "routeLongName": "Verde",
+     "tripShortName": "",
+     "displayName": "Vd",
+     "cancelled": false,
+     "source": "pt_Metro-Lisboa.gtfs.zip/stop_times.txt:48884:48896",
+     "intermediateStops": [
+      {
+       "name": "Baixa / Chiado",
+       "stopId": "pt-Metro-Lisboa_BC3",
+       "parentId": "pt-Metro-Lisboa_BC",
+       "importance": 0.005044184159487486,
+       "lat": 38.71067,
+       "lon": -9.139090999999999,
+       "level": 0.0,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:31:00Z",
+       "departure": "2026-12-27T18:32:00Z",
+       "scheduledArrival": "2026-12-27T18:31:00Z",
+       "scheduledDeparture": "2026-12-27T18:32:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      },
+      {
+       "name": "Rossio",
+       "stopId": "pt-Metro-Lisboa_RO",
+       "importance": 0.0029752326663583517,
+       "lat": 38.71384,
+       "lon": -9.138956999999998,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:33:00Z",
+       "departure": "2026-12-27T18:33:00Z",
+       "scheduledArrival": "2026-12-27T18:33:00Z",
+       "scheduledDeparture": "2026-12-27T18:33:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY",
+        "BUS"
+       ]
+      },
+      {
+       "name": "Martim Moniz",
+       "stopId": "pt-Metro-Lisboa_MM",
+       "importance": 0.0030092059168964624,
+       "lat": 38.716812000000004,
+       "lon": -9.135749,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:34:00Z",
+       "departure": "2026-12-27T18:34:00Z",
+       "scheduledArrival": "2026-12-27T18:34:00Z",
+       "scheduledDeparture": "2026-12-27T18:34:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY",
+        "BUS"
+       ]
+      },
+      {
+       "name": "Intendente",
+       "stopId": "pt-Metro-Lisboa_IN",
+       "importance": 0.002551683457568288,
+       "lat": 38.72224800000001,
+       "lon": -9.135309,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:35:00Z",
+       "departure": "2026-12-27T18:36:00Z",
+       "scheduledArrival": "2026-12-27T18:35:00Z",
+       "scheduledDeparture": "2026-12-27T18:36:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      },
+      {
+       "name": "Anjos",
+       "stopId": "pt-Metro-Lisboa_AN",
+       "importance": 0.002551683457568288,
+       "lat": 38.72661600000001,
+       "lon": -9.135024999999999,
+       "level": -2.0,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:37:00Z",
+       "departure": "2026-12-27T18:37:00Z",
+       "scheduledArrival": "2026-12-27T18:37:00Z",
+       "scheduledDeparture": "2026-12-27T18:37:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      }
+     ],
+     "legGeometry": {
+      "points": "s}lyhAhkdmPgyGcrJceEkGwxDogEwrIoZ_pGwPukL{b@",
+      "precision": 6,
+      "length": 7
+     },
+     "bikesAllowed": false,
+     "wheelchairAccessible": "NOT_ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "Arroios",
+      "stopId": "pt-Metro-Lisboa_AR",
+      "importance": 0.002551683457568288,
+      "lat": 38.733475000000006,
+      "lon": -9.134450999999999,
+      "level": -2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:38:00Z",
+      "departure": "2026-12-27T18:38:00Z",
+      "scheduledArrival": "2026-12-27T18:38:00Z",
+      "scheduledDeparture": "2026-12-27T18:38:00Z",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "to": {
+      "name": "Alameda",
+      "stopId": "pt-Metro-Lisboa_AM3",
+      "parentId": "pt-Metro-Lisboa_AM",
+      "importance": 0.004810350481420755,
+      "lat": 38.737255000000005,
+      "lon": -9.134086,
+      "level": -2.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:43:00Z",
+      "scheduledArrival": "2026-12-27T18:43:00Z",
+      "vertexType": "TRANSIT",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "duration": 300,
+     "startTime": "2026-12-27T18:38:00Z",
+     "endTime": "2026-12-27T18:43:00Z",
+     "scheduledStartTime": "2026-12-27T18:38:00Z",
+     "scheduledEndTime": "2026-12-27T18:43:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "cancelled": false,
+     "legGeometry": {
+      "points": "",
+      "precision": 6,
+      "length": 0
+     }
+    },
+    {
+     "mode": "SUBWAY",
+     "from": {
+      "name": "Alameda",
+      "stopId": "pt-Metro-Lisboa_AM3",
+      "parentId": "pt-Metro-Lisboa_AM",
+      "importance": 0.004810350481420755,
+      "lat": 38.737255000000005,
+      "lon": -9.134086,
+      "level": -2.0,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:44:00Z",
+      "scheduledDeparture": "2026-12-27T18:44:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "to": {
+      "name": "Oriente",
+      "stopId": "pt-Metro-Lisboa_OR",
+      "importance": 0.002258667256683111,
+      "lat": 38.767838000000005,
+      "lon": -9.099770999999999,
+      "level": -4.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:54:00Z",
+      "scheduledArrival": "2026-12-27T18:54:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "duration": 600,
+     "startTime": "2026-12-27T18:44:00Z",
+     "endTime": "2026-12-27T18:54:00Z",
+     "scheduledStartTime": "2026-12-27T18:44:00Z",
+     "scheduledEndTime": "2026-12-27T18:54:00Z",
+     "realTime": false,
+     "scheduled": true,
+     "interlineWithPreviousLeg": false,
+     "headsign": "Aeroporto",
+     "tripFrom": {
+      "name": "São Sebastião",
+      "stopId": "pt-Metro-Lisboa_SS3",
+      "parentId": "pt-Metro-Lisboa_SS",
+      "importance": 0.005019942298531532,
+      "lat": 38.73484,
+      "lon": -9.154224999999999,
+      "tz": "Europe/Lisbon",
+      "departure": "2026-12-27T18:40:00Z",
+      "scheduledDeparture": "2026-12-27T18:40:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY",
+       "BUS"
+      ]
+     },
+     "tripTo": {
+      "name": "Aeroporto",
+      "stopId": "pt-Metro-Lisboa_AP",
+      "importance": 0.0024690190330147743,
+      "lat": 38.76859000000001,
+      "lon": -9.128327999999996,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T19:00:00Z",
+      "scheduledArrival": "2026-12-27T19:00:00Z",
+      "vertexType": "TRANSIT",
+      "pickupType": "NORMAL",
+      "dropoffType": "NORMAL",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY",
+       "BUS"
+      ]
+     },
+     "routeId": "pt-Metro-Lisboa_D",
+     "routeUrl": "",
+     "directionId": "1",
+     "routeColor": "ff3366",
+     "routeTextColor": "000000",
+     "routeType": 1,
+     "agencyName": "Metropolitano de Lisboa, E.P.E.",
+     "agencyUrl": "https://www.metrolisboa.pt",
+     "agencyFareUrl": "https://www.metrolisboa.pt/comprar/",
+     "agencyId": "ML",
+     "tripId": "20261227_18:40_pt-Metro-Lisboa_I2_21092026_D_D31_I2-SS2-tAP_14_6.D30",
+     "routeShortName": "Vm",
+     "routeLongName": "Vermelha",
+     "tripShortName": "",
+     "displayName": "Vm",
+     "cancelled": false,
+     "source": "pt_Metro-Lisboa.gtfs.zip/stop_times.txt:59238:59249",
+     "intermediateStops": [
+      {
+       "name": "Olaias",
+       "stopId": "pt-Metro-Lisboa_OL",
+       "importance": 0.0023267220240086317,
+       "lat": 38.73919000000001,
+       "lon": -9.123664,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:45:00Z",
+       "departure": "2026-12-27T18:46:00Z",
+       "scheduledArrival": "2026-12-27T18:45:00Z",
+       "scheduledDeparture": "2026-12-27T18:46:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY",
+        "BUS"
+       ]
+      },
+      {
+       "name": "Bela Vista",
+       "stopId": "pt-Metro-Lisboa_BV",
+       "importance": 0.002258667256683111,
+       "lat": 38.747738000000005,
+       "lon": -9.118547,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:47:00Z",
+       "departure": "2026-12-27T18:48:00Z",
+       "scheduledArrival": "2026-12-27T18:47:00Z",
+       "scheduledDeparture": "2026-12-27T18:48:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      },
+      {
+       "name": "Chelas",
+       "stopId": "pt-Metro-Lisboa_CH",
+       "importance": 0.002258667256683111,
+       "lat": 38.755283,
+       "lon": -9.114136,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:49:00Z",
+       "departure": "2026-12-27T18:49:00Z",
+       "scheduledArrival": "2026-12-27T18:49:00Z",
+       "scheduledDeparture": "2026-12-27T18:49:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      },
+      {
+       "name": "Olivais",
+       "stopId": "pt-Metro-Lisboa_OS",
+       "importance": 0.002258667256683111,
+       "lat": 38.761276,
+       "lon": -9.112038,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:50:00Z",
+       "departure": "2026-12-27T18:51:00Z",
+       "scheduledArrival": "2026-12-27T18:50:00Z",
+       "scheduledDeparture": "2026-12-27T18:51:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      },
+      {
+       "name": "Cabo Ruivo",
+       "stopId": "pt-Metro-Lisboa_CR",
+       "importance": 0.002258667256683111,
+       "lat": 38.76319500000001,
+       "lon": -9.104092999999999,
+       "tz": "Europe/Lisbon",
+       "arrival": "2026-12-27T18:52:00Z",
+       "departure": "2026-12-27T18:52:00Z",
+       "scheduledArrival": "2026-12-27T18:52:00Z",
+       "scheduledDeparture": "2026-12-27T18:52:00Z",
+       "vertexType": "TRANSIT",
+       "pickupType": "NORMAL",
+       "dropoffType": "NORMAL",
+       "cancelled": false,
+       "arrivalTimestampReason": "NO_RT_DATA",
+       "departureTimestampReason": "NO_RT_DATA",
+       "modes": [
+        "SUBWAY"
+       ]
+      }
+     ],
+     "legGeometry": {
+      "points": "mui{hAj_olP}wBkjSguOy~HqvMurGquJcbC}vBqoNeaHcmG",
+      "precision": 6,
+      "length": 7
+     },
+     "bikesAllowed": false,
+     "wheelchairAccessible": "NOT_ACCESSIBLE",
+     "reservation": "NONE"
+    },
+    {
+     "mode": "WALK",
+     "from": {
+      "name": "Oriente",
+      "stopId": "pt-Metro-Lisboa_OR",
+      "importance": 0.002258667256683111,
+      "lat": 38.767838000000005,
+      "lon": -9.099770999999999,
+      "level": -4.0,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:54:00Z",
+      "departure": "2026-12-27T18:54:00Z",
+      "scheduledArrival": "2026-12-27T18:54:00Z",
+      "scheduledDeparture": "2026-12-27T18:54:00Z",
+      "vertexType": "TRANSIT",
+      "cancelled": false,
+      "arrivalTimestampReason": "NO_RT_DATA",
+      "departureTimestampReason": "NO_RT_DATA",
+      "modes": [
+       "SUBWAY"
+      ]
+     },
+     "to": {
+      "name": "END",
+      "lat": 38.7678,
+      "lon": -9.099,
+      "tz": "Europe/Lisbon",
+      "arrival": "2026-12-27T18:57:00Z",
+      "scheduledArrival": "2026-12-27T18:57:00Z",
+      "vertexType": "NORMAL"
+     },
+     "duration": 180,
+     "startTime": "2026-12-27T18:54:00Z",
+     "endTime": "2026-12-27T18:57:00Z",
+     "scheduledStartTime": "2026-12-27T18:54:00Z",
+     "scheduledEndTime": "2026-12-27T18:57:00Z",
+     "realTime": false,
+     "scheduled": false,
+     "distance": 121.0,
+     "legGeometry": {
+      "points": "qle}hAfykjPd[pAPqHuFU??AV??AV??Ax@??Cv@?Tu@CgCKwJc@k@Cu@C",
+      "precision": 6,
+      "length": 18
+     }
+    }
+   ]
+  }
+ ],
+ "direct": [],
+ "previousPageCursor": "EARLIER|1",
+ "nextPageCursor": "LATER|2"
+}
