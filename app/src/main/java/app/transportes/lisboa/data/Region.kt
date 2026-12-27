@@ -39,7 +39,9 @@ private val OPERATOR_FEEDS = setOf(
     "pt-Transtejo-Soflusa",
 )
 
-fun isIncludedFeed(id: String?): Boolean = id != null && id.substringBefore('_') in OPERATOR_FEEDS
+fun feedOf(id: String): String = id.substringBefore('_')
+
+fun isIncludedFeed(id: String?): Boolean = id != null && feedOf(id) in OPERATOR_FEEDS
 
 /** Quadrado do mapa pedido de uma só vez, para reutilizar respostas em vez de repetir pedidos. */
 data class Cell(val x: Int, val y: Int) {

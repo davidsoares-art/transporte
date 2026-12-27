@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
@@ -67,6 +68,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.transportes.lisboa.R
 import app.transportes.lisboa.data.LocationProvider
 import app.transportes.lisboa.data.Place
+import app.transportes.lisboa.data.Ride
+import app.transportes.lisboa.data.SavedItem
+import app.transportes.lisboa.data.SavedTarget
+import app.transportes.lisboa.data.allTags
+import app.transportes.lisboa.data.rides
 import app.transportes.lisboa.map.Covered
 import app.transportes.lisboa.map.Pin
 import app.transportes.lisboa.map.TransitMap
@@ -80,11 +86,20 @@ fun MainScreen(viewModel: MainViewModel) {
     val stations by viewModel.stations.collectAsStateWithLifecycle()
     val stops by viewModel.stops.collectAsStateWithLifecycle()
 
+    val saved by viewModel.saved.collectAsStateWithLifecycle()
+
     var pendingField by rememberSaveable { mutableStateOf<Field?>(null) }
+    var pendingSaved by rememberSaveable { mutableStateOf<String?>(null) }
     val permission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { granted ->
-        if (granted.values.any { it }) viewModel.useMyLocation(pendingField) else viewModel.onLocationDenied()
+        val waiting = saved.find { it.id == pendingSaved }
+        pendingSaved = null
+        when {
+            granted.values.none { it } -> viewModel.onLocationDenied()
+            waiting != null -> viewModel.openSaved(waiting)
+            else -> viewModel.useMyLocation(pendingField)
+        }
     }
     val locate: (Field?) -> Unit = { field ->
         if (viewModel.hasLocationPermission()) {
@@ -92,6 +107,16 @@ fun MainScreen(viewModel: MainViewModel) {
         } else {
             pendingField = field
             permission.launch(LocationProvider.PERMISSIONS)
+        }
+    }
+
+    val openSaved: (SavedItem) -> Unit = { item ->
+        val trip = item.target as? SavedTarget.Trip
+        if (trip != null && (trip.from.isMe || trip.to.isMe) && !viewModel.hasLocationPermission()) {
+            pendingSaved = item.id
+            permission.launch(LocationProvider.PERMISSIONS)
+        } else {
+            viewModel.openSaved(item)
         }
     }
 
@@ -124,7 +149,7 @@ fun MainScreen(viewModel: MainViewModel) {
             stops = stops,
             pins = remember(state.from, state.to, state.me, state.panel) { state.pins() },
             itinerary = state.shownItinerary(),
-            focus = state.me,
+            focus = state.focus,
             covered = Covered(topHeight, if (state.panel == Panel.None) navigationBar else panelHeight),
             reloadKey = mapReload,
             onCameraIdle = viewModel::onCameraIdle,
@@ -186,11 +211,19 @@ fun MainScreen(viewModel: MainViewModel) {
                         )
                     }
                 }
-                FloatingActionButton(onClick = { locate(null) }) {
-                    if (state.locating) {
-                        CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                    } else {
-                        Icon(Icons.Filled.MyLocation, stringResource(R.string.my_location))
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Com um painel aberto não há altura para os dois botões.
+                    if (state.panel == Panel.None) {
+                        FloatingActionButton(onClick = { viewModel.showSaved(true) }) {
+                            Icon(Icons.Filled.Bookmarks, stringResource(R.string.saved))
+                        }
+                    }
+                    FloatingActionButton(onClick = { locate(null) }) {
+                        if (state.locating) {
+                            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                        } else {
+                            Icon(Icons.Filled.MyLocation, stringResource(R.string.my_location))
+                        }
                     }
                 }
             }
@@ -208,7 +241,7 @@ fun MainScreen(viewModel: MainViewModel) {
                     shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
                     shadowElevation = 8.dp,
                 ) {
-                    PanelContent(state, viewModel)
+                    PanelContent(state, saved, viewModel)
                 }
             }
         }
@@ -224,8 +257,26 @@ fun MainScreen(viewModel: MainViewModel) {
                 onBack = viewModel::stopEditing,
             )
         }
+
+        if (state.showSaved) {
+            SavedScreen(
+                items = saved,
+                onOpen = openSaved,
+                onEdit = { viewModel.startSaving(it.target) },
+                onBack = { viewModel.showSaved(false) },
+            )
+        }
     }
 
+    state.draft?.let { draft ->
+        SaveDialog(
+            draft = draft,
+            knownTags = saved.allTags(),
+            onSave = viewModel::save,
+            onDelete = viewModel::delete,
+            onDismiss = viewModel::stopSaving,
+        )
+    }
     if (showTime) {
         TimeDialog(
             initial = state.time,
@@ -238,6 +289,7 @@ fun MainScreen(viewModel: MainViewModel) {
 
 private fun UiState.shownItinerary() = when (val p = panel) {
     is Panel.Detail -> p.itinerary
+    is Panel.Line -> p.trip
     is Panel.Results -> (p.page as? Load.Ready)?.value?.let { it.itineraries.firstOrNull() ?: it.direct.firstOrNull() }
     else -> null
 }
@@ -248,6 +300,7 @@ private fun UiState.pins(): List<Pin> = listOfNotNull(
     to?.let { Pin(it.position, "#C62828") },
     (panel as? Panel.Point)?.let { Pin(it.place.position, "#37474F") },
     (panel as? Panel.StopInfo)?.let { Pin(it.stop.position, it.stop.mainMode.hex) },
+    (panel as? Panel.Line)?.let { Pin(it.ref.stop.position, it.ref.mode.hex) },
 )
 
 @Composable
@@ -334,12 +387,21 @@ private fun PlaceRow(label: Int, place: Place?, placeholder: Int, onClick: () ->
 }
 
 @Composable
-private fun PanelContent(state: UiState, viewModel: MainViewModel) {
+private fun PanelContent(state: UiState, saved: List<SavedItem>, viewModel: MainViewModel) {
+    fun saveButton(target: SavedTarget) =
+        SaveButton(saved.any { it.target.key == target.key }) { viewModel.startSaving(target) }
+
+    fun saveTrip(rides: List<Ride>) = state.from?.let { from ->
+        state.to?.let { to -> saveButton(SavedTarget.Trip(from, to, rides)) }
+    }
+
     Box(Modifier.navigationBarsPadding()) {
         when (val panel = state.panel) {
             Panel.None -> Unit
             is Panel.StopInfo -> StopPanel(
                 panel,
+                save = saveButton(SavedTarget.StopPoint(panel.stop)),
+                onDeparture = { viewModel.openLine(it.lineAt(panel.stop), it.tripId) },
                 onRetry = viewModel::refreshDepartures,
                 onFrom = { viewModel.choose(Field.FROM, panel.stop.toPlace()) },
                 onTo = { viewModel.choose(Field.TO, panel.stop.toPlace()) },
@@ -353,12 +415,26 @@ private fun PanelContent(state: UiState, viewModel: MainViewModel) {
             )
             is Panel.Results -> ResultsPanel(
                 panel.page,
+                savedRides = state.savedRides,
+                save = saveTrip(state.savedRides),
                 onOpen = { viewModel.open(it) },
                 onMore = viewModel::more,
                 onRetry = viewModel::plan,
                 onClose = viewModel::closePanel,
             )
-            is Panel.Detail -> DetailPanel(panel.itinerary, onBack = viewModel::closePanel)
+            is Panel.Detail -> DetailPanel(
+                panel.itinerary,
+                save = saveTrip(panel.itinerary.rides),
+                onLine = { leg -> leg.lineRef()?.let { viewModel.openLine(it, leg.tripId) } },
+                onBack = viewModel::closePanel,
+            )
+            is Panel.Line -> LinePanel(
+                panel,
+                save = saveButton(SavedTarget.Line(panel.ref)),
+                onRetry = viewModel::refreshLine,
+                onBack = if (panel.back == Panel.None) null else viewModel::closePanel,
+                onClose = if (panel.back == Panel.None) viewModel::closePanel else null,
+            )
         }
     }
 }

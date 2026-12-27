@@ -21,6 +21,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.Button
@@ -53,10 +56,15 @@ import app.transportes.lisboa.data.Itinerary
 import app.transportes.lisboa.data.Leg
 import app.transportes.lisboa.data.Place
 import app.transportes.lisboa.data.PlanPage
+import app.transportes.lisboa.data.Ride
 import app.transportes.lisboa.data.TransitMode
+import app.transportes.lisboa.data.uses
 import java.time.Instant
 import java.time.LocalDate
 import kotlinx.coroutines.delay
+
+/** Botão de guardar no cabeçalho de um painel; cheio quando já está guardado. */
+data class SaveButton(val saved: Boolean, val onClick: () -> Unit)
 
 private val RealTimeColor = Color(0xFF2E7D32)
 
@@ -66,6 +74,7 @@ private fun PanelHeader(
     subtitle: String? = null,
     icon: ImageVector? = null,
     tint: Color = MaterialTheme.colorScheme.primary,
+    save: SaveButton? = null,
     onBack: (() -> Unit)? = null,
     onClose: (() -> Unit)? = null,
 ) {
@@ -86,6 +95,15 @@ private fun PanelHeader(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        if (save != null) {
+            IconButton(onClick = save.onClick) {
+                Icon(
+                    if (save.saved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                    stringResource(if (save.saved) R.string.edit_saved else R.string.save),
+                    tint = MaterialTheme.colorScheme.primary,
                 )
             }
         }
@@ -117,24 +135,22 @@ fun PointPanel(place: Place, onFrom: () -> Unit, onTo: () -> Unit, onClose: () -
 @Composable
 fun StopPanel(
     panel: Panel.StopInfo,
+    save: SaveButton,
+    onDeparture: (Departure) -> Unit,
     onRetry: () -> Unit,
     onFrom: () -> Unit,
     onTo: () -> Unit,
     onClose: () -> Unit,
 ) {
     val stop = panel.stop
-    val now by produceState(Instant.now()) {
-        while (true) {
-            delay(15_000)
-            value = Instant.now()
-        }
-    }
+    val now by rememberNow()
     Column {
         PanelHeader(
             stop.name,
             subtitle = stop.code?.let { stringResource(R.string.stop_code, it) } ?: stringResource(stop.mainMode.label),
             icon = stop.mainMode.icon,
             tint = stop.mainMode.color,
+            save = save,
             onClose = onClose,
         )
         FromToButtons(onFrom, onTo)
@@ -149,16 +165,68 @@ fun StopPanel(
             is Load.Ready -> {
                 val upcoming = departures.value.filter { it.time > now.minusSeconds(30) }
                 if (upcoming.isEmpty()) Hint(stringResource(R.string.no_departures))
-                LazyColumn { items(upcoming) { DepartureRow(it, now) } }
+                LazyColumn { items(upcoming) { DepartureRow(it, now) { onDeparture(it) } } }
             }
         }
     }
 }
 
 @Composable
-private fun DepartureRow(departure: Departure, now: Instant) {
+private fun rememberNow() = produceState(Instant.now()) {
+    while (true) {
+        delay(15_000)
+        value = Instant.now()
+    }
+}
+
+/** Uma carreira numa paragem: as próximas partidas e, por baixo, o percurso. */
+@Composable
+fun LinePanel(panel: Panel.Line, save: SaveButton, onRetry: () -> Unit, onBack: (() -> Unit)?, onClose: (() -> Unit)?) {
+    val ref = panel.ref
+    val now by rememberNow()
+    Column {
+        PanelHeader(
+            stringResource(R.string.line_towards, ref.line, ref.headsign),
+            subtitle = stringResource(R.string.departures_from, ref.stop.name),
+            icon = ref.mode.icon,
+            tint = ref.mode.color,
+            save = save,
+            onBack = onBack,
+            onClose = onClose,
+        )
+        LazyColumn {
+            when (val departures = panel.departures) {
+                Load.Loading -> item { LoadingBox() }
+                is Load.Failed -> item { FailedBox(departures.message, onRetry) }
+                is Load.Ready -> {
+                    val upcoming = departures.value.filter { it.time > now.minusSeconds(30) }.take(6)
+                    if (upcoming.isEmpty()) item { Hint(stringResource(R.string.no_line_departures)) }
+                    items(upcoming) { DepartureRow(it, now) }
+                }
+            }
+            val leg = panel.trip?.legs?.firstOrNull() ?: return@LazyColumn
+            item {
+                Text(
+                    stringResource(R.string.line_stops),
+                    Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+            items(listOf(leg.from) + leg.intermediateStops + leg.to) { stop ->
+                val here = stop.id == ref.stop.id
+                Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp)) {
+                    Text(stop.departure?.clock().orEmpty(), Modifier.width(56.dp), fontWeight = FontWeight.Bold.takeIf { here })
+                    Text(stop.name, fontWeight = FontWeight.Bold.takeIf { here })
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DepartureRow(departure: Departure, now: Instant, onClick: (() -> Unit)? = null) {
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().then(if (onClick == null) Modifier else Modifier.clickable(onClick = onClick)).padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(72.dp)) { LineBadge(departure.line, departure.mode, departure.color) }
@@ -191,6 +259,14 @@ private fun DepartureRow(departure: Departure, now: Instant) {
                 }
             }
         }
+        if (onClick != null) {
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                null,
+                Modifier.padding(start = 4.dp).size(20.dp),
+                MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -210,13 +286,15 @@ private fun untilText(time: Instant, now: Instant): String {
 @Composable
 fun ResultsPanel(
     page: Load<PlanPage>,
+    savedRides: List<Ride>,
+    save: SaveButton?,
     onOpen: (Itinerary) -> Unit,
     onMore: (later: Boolean) -> Unit,
     onRetry: () -> Unit,
     onClose: () -> Unit,
 ) {
     Column {
-        PanelHeader(stringResource(R.string.routes), onClose = onClose)
+        PanelHeader(stringResource(R.string.routes), save = save, onClose = onClose)
         when (page) {
             Load.Loading -> LoadingBox()
             is Load.Failed -> FailedBox(page.message, onRetry)
@@ -226,8 +304,11 @@ fun ResultsPanel(
                     if (plan.itineraries.isEmpty() && plan.direct.isEmpty()) {
                         item { Hint(stringResource(R.string.no_routes)) }
                     }
-                    items(plan.direct) { ItineraryRow(it, onOpen) }
-                    items(plan.itineraries) { ItineraryRow(it, onOpen) }
+                    if (savedRides.isNotEmpty() && plan.itineraries.isNotEmpty() && plan.itineraries.none { it.uses(savedRides) }) {
+                        item { Hint(stringResource(R.string.saved_trip_missing)) }
+                    }
+                    items(plan.direct) { ItineraryRow(it, false, onOpen) }
+                    items(plan.itineraries) { ItineraryRow(it, savedRides.isNotEmpty() && it.uses(savedRides), onOpen) }
                     item {
                         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                             TextButton(onClick = { onMore(false) }, enabled = plan.previousCursor != null) {
@@ -246,9 +327,16 @@ fun ResultsPanel(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ItineraryRow(itinerary: Itinerary, onOpen: (Itinerary) -> Unit) {
+private fun ItineraryRow(itinerary: Itinerary, isSaved: Boolean, onOpen: (Itinerary) -> Unit) {
     val rides = itinerary.legs.filter { it.mode != null }
     Column(Modifier.fillMaxWidth().clickable { onOpen(itinerary) }.padding(horizontal = 20.dp, vertical = 12.dp)) {
+        if (isSaved) {
+            Text(
+                stringResource(R.string.saved_trip_here),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "${itinerary.start.clock()} – ${itinerary.end.clock()}",
@@ -298,16 +386,17 @@ private fun itinerarySummary(itinerary: Itinerary, rides: List<Leg>): String {
 }
 
 @Composable
-fun DetailPanel(itinerary: Itinerary, onBack: () -> Unit) {
+fun DetailPanel(itinerary: Itinerary, save: SaveButton?, onLine: (Leg) -> Unit, onBack: () -> Unit) {
     Column {
         PanelHeader(
             "${itinerary.start.clock()} – ${itinerary.end.clock()}",
             subtitle = "${dayLabel(itinerary.start.atZone(LISBON_ZONE).toLocalDate())} · " +
                 formatMinutes(itinerary.durationMinutes),
+            save = save,
             onBack = onBack,
         )
         LazyColumn(Modifier.padding(horizontal = 20.dp)) {
-            items(itinerary.legs) { LegRow(it) }
+            items(itinerary.legs) { LegRow(it, onLine) }
             item {
                 val last = itinerary.legs.last()
                 Row(Modifier.padding(top = 4.dp, bottom = 20.dp)) {
@@ -321,7 +410,7 @@ fun DetailPanel(itinerary: Itinerary, onBack: () -> Unit) {
 }
 
 @Composable
-private fun LegRow(leg: Leg) {
+private fun LegRow(leg: Leg, onLine: (Leg) -> Unit) {
     val mode = leg.mode
     var expanded by rememberSaveable(leg.line, leg.start.epochSecond) { mutableStateOf(false) }
     val barColor = if (mode == null) {
@@ -344,13 +433,26 @@ private fun LegRow(leg: Leg) {
             } else {
                 Text(leg.from.name, fontWeight = FontWeight.Medium)
                 leg.from.track?.let { Muted(stringResource(R.string.platform, it)) }
-                Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    Modifier
+                        .then(if (leg.lineRef() == null) Modifier else Modifier.clickable { onLine(leg) })
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     LineBadge(leg.line, mode, leg.color)
                     leg.headsign?.let {
                         Text(
                             stringResource(R.string.towards, it),
-                            Modifier.padding(start = 8.dp),
+                            Modifier.weight(1f, fill = false).padding(start = 8.dp),
                             style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    if (leg.lineRef() != null) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            null,
+                            Modifier.size(20.dp),
+                            MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -385,7 +487,7 @@ private fun LegRow(leg: Leg) {
 }
 
 @Composable
-private fun Muted(text: String) {
+fun Muted(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.bodySmall,
@@ -394,7 +496,7 @@ private fun Muted(text: String) {
 }
 
 @Composable
-private fun LineBadge(line: String, mode: TransitMode, color: String?) {
+fun LineBadge(line: String, mode: TransitMode, color: String?) {
     val hex = lineHex(color, mode)
     val content = textOn(hex)
     Row(

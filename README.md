@@ -2,7 +2,7 @@
 
 App Android para andar de transportes públicos em Lisboa e na margem sul do Tejo. Não é oficial, é de código aberto e não comercial.
 
-**Estado:** protótipo 0.1.
+**Estado:** protótipo 0.2.
 
 ## O que faz
 
@@ -10,10 +10,12 @@ App Android para andar de transportes públicos em Lisboa e na margem sul do Tej
 - Próximas partidas ao tocar numa paragem, com tempo real quando existe.
 - Pesquisa de A para B por paragem, morada, ponto no mapa ou localização atual, com hora de partida ou de chegada.
 - Detalhe do trajeto e desenho no mapa.
+- Carreiras: partidas numa paragem e percurso no mapa.
+- Guardar trajetos, carreiras e paragens com tags, e filtrar por tag. Fica tudo num ficheiro no telemóvel, sem conta.
 
 Operadores: Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa. A lista está em `data/Region.kt`; trajetos que usem outros operadores são retirados.
 
-Ainda não faz: guardar por tags e funcionar sem internet.
+Ainda não faz: funcionar sem internet.
 
 ## Compilar
 

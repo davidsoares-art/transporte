@@ -68,8 +68,15 @@ class TransitousApi(
         "max" to LatLon(cell.bounds.north, cell.bounds.east).query(),
     )
 
-    suspend fun departures(stop: Stop): List<Departure> {
-        val params = mutableListOf("stopId" to stop.id, "n" to "30", "withAlerts" to "false")
+    /** As próximas partidas de uma carreira. O serviço não filtra por carreira, por isso pedem-se mais. */
+    suspend fun departures(line: LineRef): List<Departure> =
+        departures(line.stop, count = 150).filter(line::matches)
+
+    /** O percurso completo de uma viagem, do primeiro ao último ponto. */
+    suspend fun trip(tripId: String): Itinerary = get("v6/trip", ::parseTrip, "tripId" to tripId)
+
+    suspend fun departures(stop: Stop, count: Int = 30): List<Departure> {
+        val params = mutableListOf("stopId" to stop.id, "n" to count.toString(), "withAlerts" to "false")
         if (stop.mainMode == TransitMode.BUS) {
             // Sem isto, vêm também as partidas da paragem do outro lado da rua.
             params += listOf("radius" to "5", "exactRadius" to "true", "mode" to "BUS")
@@ -171,7 +178,7 @@ internal fun parseDepartures(body: String): List<Departure> =
         if (!isIncludedFeed(item.place.stopId)) return@mapNotNull null
         Departure(
             line = lineName(mode, item.displayName, item.routeShortName, item.routeLongName),
-            headsign = item.headsign,
+            headsign = item.headsign.ifBlank { item.tripTo?.name.orEmpty() },
             time = item.place.departure?.let(::parseInstant) ?: scheduled,
             scheduledTime = scheduled,
             realTime = item.realTime,
@@ -180,6 +187,9 @@ internal fun parseDepartures(body: String): List<Departure> =
             color = item.routeColor,
             textColor = item.routeTextColor,
             track = item.place.track,
+            tripId = item.tripId,
+            feed = feedOf(item.routeId ?: item.place.stopId!!),
+            direction = item.directionId?.ifBlank { null },
         )
     }
 
@@ -194,6 +204,8 @@ internal fun parsePlan(body: String, fromName: String, toName: String): PlanPage
     )
 }
 
+internal fun parseTrip(body: String): Itinerary = json.decodeFromString<ApiItinerary>(body).toItinerary("", "")
+
 private fun ApiItinerary.toItinerary(fromName: String, toName: String) = Itinerary(
     start = parseInstant(startTime),
     end = parseInstant(endTime),
@@ -207,6 +219,9 @@ private fun ApiItinerary.toItinerary(fromName: String, toName: String) = Itinera
             },
             position = LatLon(lat, lon),
             track = track?.ifBlank { null },
+            id = parentId ?: stopId,
+            code = stopCode?.ifBlank { null },
+            departure = (departure ?: arrival)?.let(::parseInstant),
         )
         Leg(
             mode = transitModeOf(leg.mode),
@@ -215,7 +230,7 @@ private fun ApiItinerary.toItinerary(fromName: String, toName: String) = Itinera
             start = parseInstant(leg.startTime),
             end = parseInstant(leg.endTime),
             line = lineName(transitModeOf(leg.mode), leg.displayName, leg.routeShortName, leg.routeLongName),
-            headsign = leg.headsign?.ifBlank { null },
+            headsign = leg.headsign?.ifBlank { null } ?: leg.tripTo?.name,
             operator = leg.agencyName,
             color = leg.routeColor,
             textColor = leg.routeTextColor,
@@ -224,6 +239,9 @@ private fun ApiItinerary.toItinerary(fromName: String, toName: String) = Itinera
             intermediateStops = leg.intermediateStops.orEmpty().map { it.toLegStop() },
             path = leg.legGeometry?.let { decodePolyline(it.points, it.precision) }.orEmpty()
                 .ifEmpty { listOf(LatLon(leg.from.lat, leg.from.lon), LatLon(leg.to.lat, leg.to.lon)) },
+            tripId = leg.tripId,
+            feed = leg.routeId?.let(::feedOf),
+            direction = leg.directionId?.ifBlank { null },
         )
     // Mudar de cais no mesmo sítio dá um troço a pé de 0 minutos, sem interesse para quem viaja.
     }.filterNot { it.mode == null && it.durationMinutes == 0L && legs.size > 1 },

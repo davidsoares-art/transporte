@@ -26,6 +26,7 @@ import app.transportes.lisboa.data.REGION
 import app.transportes.lisboa.data.Stop
 import app.transportes.lisboa.data.TransitMode
 import app.transportes.lisboa.ui.Camera
+import app.transportes.lisboa.ui.Focus
 import app.transportes.lisboa.ui.MainViewModel.Companion.STOPS_MIN_ZOOM
 import app.transportes.lisboa.ui.hex
 import app.transportes.lisboa.ui.lineHex
@@ -77,7 +78,7 @@ fun TransitMap(
     stops: List<Stop>,
     pins: List<Pin>,
     itinerary: Itinerary?,
-    focus: LatLon?,
+    focus: Focus?,
     covered: Covered,
     reloadKey: Int,
     onCameraIdle: (Camera, Bounds) -> Unit,
@@ -216,7 +217,17 @@ fun TransitMap(
     LaunchedEffect(map, focus) {
         val target = focus ?: return@LaunchedEffect
         val m = map ?: return@LaunchedEffect
-        m.animateCamera(CameraUpdateFactory.newLatLngZoom(target.toMap(), maxOf(m.cameraPosition.zoom, 15.0)))
+        val position = target.position.toMap()
+        if (!target.abovePanel) {
+            m.animateCamera(CameraUpdateFactory.newLatLngZoom(position, maxOf(m.cameraPosition.zoom, 15.0)))
+            return@LaunchedEffect
+        }
+        // O painel ainda está a abrir e tapa pouco mais de metade do ecrã.
+        val span = 0.004
+        val around = LatLngBounds.from(
+            position.latitude + span, position.longitude + span, position.latitude - span, position.longitude - span,
+        )
+        m.animateCamera(CameraUpdateFactory.newLatLngBounds(around, 0, covered.top, 0, (mapView.height * 0.55f).toInt()))
     }
 }
 

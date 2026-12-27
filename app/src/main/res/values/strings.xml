@@ -74,6 +74,28 @@
     <string name="mode_rail">Comboio</string>
     <string name="mode_ferry">Barco</string>
 
+    <string name="saved">Guardados</string>
+    <string name="saved_empty">Ainda não guardaste nada. Abre um trajeto, uma carreira ou uma paragem e toca no marcador.</string>
+    <string name="save">Guardar</string>
+    <string name="edit">Editar</string>
+    <string name="edit_saved">Editar guardado</string>
+    <string name="save_trip">Guardar trajeto</string>
+    <string name="save_line">Guardar carreira</string>
+    <string name="save_stop">Guardar paragem</string>
+    <string name="delete">Apagar</string>
+    <string name="name">Nome</string>
+    <string name="new_tag">Nova tag</string>
+    <string name="new_tag_example">trabalho, praia…</string>
+    <string name="add_tag">Juntar tag</string>
+    <string name="error_save">Não consegui guardar no telemóvel. Verifica se há espaço livre.</string>
+    <string name="trip_between">%1$s → %2$s</string>
+    <string name="line_towards">%1$s para %2$s</string>
+    <string name="departures_from">Partidas de %1$s</string>
+    <string name="line_stops">Percurso da próxima viagem</string>
+    <string name="no_line_departures">Sem partidas desta carreira nas próximas horas.</string>
+    <string name="saved_trip_here">O teu trajeto guardado</string>
+    <string name="saved_trip_missing">O trajeto que guardaste não aparece a esta hora. Estes são os melhores agora.</string>
+
     <string name="about">Sobre os dados</string>
     <string name="about_text">Horários e trajetos: Transitous, com dados abertos da Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa.\n\nMapa: OpenFreeMap, OpenMapTiles e colaboradores do OpenStreetMap.\n\nEsta app não é oficial. Confirma as viagens importantes junto do operador.</string>
     <string name="sources_link">Dados: Transitous</string>

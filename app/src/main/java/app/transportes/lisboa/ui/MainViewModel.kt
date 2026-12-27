@@ -14,12 +14,18 @@ import app.transportes.lisboa.data.Departure
 import app.transportes.lisboa.data.Itinerary
 import app.transportes.lisboa.data.LISBON
 import app.transportes.lisboa.data.LatLon
+import app.transportes.lisboa.data.LineRef
 import app.transportes.lisboa.data.LocationProvider
 import app.transportes.lisboa.data.Place
 import app.transportes.lisboa.data.PlanPage
+import app.transportes.lisboa.data.Ride
+import app.transportes.lisboa.data.SavedItem
+import app.transportes.lisboa.data.SavedStore
+import app.transportes.lisboa.data.SavedTarget
 import app.transportes.lisboa.data.Stop
 import app.transportes.lisboa.data.TransitousApi
 import app.transportes.lisboa.data.TripTime
+import app.transportes.lisboa.data.uses
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -44,7 +50,21 @@ sealed interface Panel {
     data class Point(val place: Place) : Panel
     data class Results(val page: Load<PlanPage>) : Panel
     data class Detail(val itinerary: Itinerary, val results: Results) : Panel
+
+    /** Uma carreira numa paragem. [trip] é a próxima viagem, para mostrar o percurso. */
+    data class Line(
+        val ref: LineRef,
+        val departures: Load<List<Departure>>,
+        val trip: Itinerary?,
+        val back: Panel,
+    ) : Panel
 }
+
+/** Janela de guardar aberta; com [existing], está a editar algo já guardado. */
+data class SaveDraft(val target: SavedTarget, val existing: SavedItem?)
+
+/** Pedido para centrar o mapa. Cada instância é um pedido novo, mesmo que o sítio seja o mesmo. */
+class Focus(val position: LatLon, val abovePanel: Boolean)
 
 data class UiState(
     val from: Place? = null,
@@ -54,6 +74,11 @@ data class UiState(
     val query: String = "",
     val suggestions: Load<List<Place>>? = null,
     val panel: Panel = Panel.None,
+    /** As linhas do trajeto guardado que está aberto, para o destacar nos resultados. */
+    val savedRides: List<Ride> = emptyList(),
+    val showSaved: Boolean = false,
+    val draft: SaveDraft? = null,
+    val focus: Focus? = null,
     val me: LatLon? = null,
     val locating: Boolean = false,
     @param:StringRes val message: Int? = null,
@@ -64,6 +89,7 @@ data class Camera(val center: LatLon, val zoom: Double)
 class MainViewModel(
     private val api: TransitousApi,
     private val location: LocationProvider,
+    private val store: SavedStore,
     private val myLocationName: String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(UiState())
@@ -74,6 +100,12 @@ class MainViewModel(
 
     private val _stops = MutableStateFlow<List<Stop>>(emptyList())
     val stops: StateFlow<List<Stop>> = _stops.asStateFlow()
+
+    val saved: StateFlow<List<SavedItem>> = store.items
+
+    init {
+        viewModelScope.launch { attempt { store.load() } }
+    }
 
     /** Guardada aqui para o mapa voltar ao mesmo sítio depois de rodar o ecrã. */
     var camera = Camera(LISBON, 11.5)
@@ -132,6 +164,36 @@ class MainViewModel(
         }
     }
 
+    fun openLine(ref: LineRef, tripId: String? = null) {
+        val back = when (val panel = _state.value.panel) {
+            is Panel.StopInfo, is Panel.Detail -> panel
+            else -> Panel.None
+        }
+        planJob?.cancel()
+        loadLine(Panel.Line(ref, Load.Loading, null, back), tripId)
+    }
+
+    fun refreshLine() {
+        val panel = _state.value.panel as? Panel.Line ?: return
+        loadLine(panel.copy(departures = Load.Loading), null)
+    }
+
+    private fun loadLine(panel: Panel.Line, tripId: String?) {
+        fun change(edit: (Panel.Line) -> Panel.Line) = _state.update {
+            val current = it.panel as? Panel.Line
+            if (current?.ref == panel.ref) it.copy(panel = edit(current)) else it
+        }
+        departuresJob?.cancel()
+        _state.update { it.copy(panel = panel) }
+        departuresJob = viewModelScope.launch {
+            val departures = attempt { api.departures(panel.ref) }
+            change { it.copy(departures = departures) }
+            val next = (departures as? Load.Ready)?.value?.firstOrNull { !it.cancelled }?.tripId
+            // Sem percurso, as partidas continuam a servir; não vale a pena mostrar um erro.
+            (tripId ?: next)?.let { id -> attempt { api.trip(id) }.onReady { trip -> change { it.copy(trip = trip) } } }
+        }
+    }
+
     fun onMapLongPress(place: Place) {
         planJob?.cancel()
         _state.update { it.copy(panel = Panel.Point(place)) }
@@ -174,8 +236,8 @@ class MainViewModel(
     fun choose(field: Field, place: Place) {
         _state.update {
             when (field) {
-                Field.FROM -> it.copy(from = place, editing = null)
-                Field.TO -> it.copy(to = place, editing = null)
+                Field.FROM -> it.copy(from = place, editing = null, savedRides = emptyList())
+                Field.TO -> it.copy(to = place, editing = null, savedRides = emptyList())
             }
         }
         val s = _state.value
@@ -191,7 +253,7 @@ class MainViewModel(
     }
 
     fun swap() {
-        _state.update { it.copy(from = it.to, to = it.from) }
+        _state.update { it.copy(from = it.to, to = it.from, savedRides = emptyList()) }
         if (_state.value.panel is Panel.Results || _state.value.panel is Panel.Detail) plan()
     }
 
@@ -209,11 +271,12 @@ class MainViewModel(
             _state.update {
                 it.copy(
                     me = position ?: it.me,
+                    focus = position?.let { p -> Focus(p, abovePanel = false) } ?: it.focus,
                     locating = false,
                     message = if (position == null) R.string.error_location else null,
                 )
             }
-            if (position != null && field != null) choose(field, Place(myLocationName, position))
+            if (position != null && field != null) choose(field, Place(myLocationName, position, isMe = true))
         }
     }
 
@@ -231,7 +294,7 @@ class MainViewModel(
         planJob?.cancel()
         _state.update { it.copy(panel = Panel.Results(Load.Loading)) }
         planJob = viewModelScope.launch {
-            val result = attempt { api.plan(from, to, s.time).sorted(s.time) }
+            val result = attempt { api.plan(from, to, s.time).sorted(s.time, s.savedRides) }
             _state.update { it.copy(panel = Panel.Results(result)) }
         }
     }
@@ -259,7 +322,7 @@ class MainViewModel(
                             direct = current.direct,
                             nextCursor = current.nextCursor,
                         )
-                    }.sorted(s.time),
+                    }.sorted(s.time, s.savedRides),
                 )
                 else -> {
                     // Mantém a lista que já lá estava e avisa.
@@ -283,24 +346,112 @@ class MainViewModel(
             _state.update { it.copy(panel = panel.results) }
             return
         }
+        if (panel is Panel.Line && panel.back != Panel.None) {
+            departuresJob?.cancel()
+            _state.update { it.copy(panel = panel.back) }
+            return
+        }
         planJob?.cancel()
         departuresJob?.cancel()
         _state.update {
             if (panel is Panel.Results) {
-                it.copy(panel = Panel.None, from = null, to = null, time = TripTime.Now)
+                it.copy(panel = Panel.None, from = null, to = null, time = TripTime.Now, savedRides = emptyList())
             } else {
                 it.copy(panel = Panel.None)
             }
         }
     }
 
-    /** Primeiro quem chega mais cedo; com hora de chegada marcada, quem sai mais tarde. */
-    private fun PlanPage.sorted(time: TripTime) = copy(
+    // Guardados
+
+    fun showSaved(show: Boolean) = _state.update { it.copy(showSaved = show) }
+
+    fun startSaving(target: SavedTarget) = _state.update {
+        it.copy(draft = SaveDraft(target, saved.value.find { item -> item.target.key == target.key }))
+    }
+
+    fun stopSaving() = _state.update { it.copy(draft = null) }
+
+    fun save(name: String, tags: List<String>) {
+        val draft = _state.value.draft ?: return
+        val item = draft.existing?.copy(name = name, tags = tags) ?: SavedItem(name, tags, draft.target)
+        stopSaving()
+        store { save(item) }
+    }
+
+    fun delete(item: SavedItem) {
+        stopSaving()
+        store { delete(item.id) }
+    }
+
+    private fun store(change: suspend SavedStore.() -> Unit) {
+        viewModelScope.launch {
+            if (attempt { store.change() } is Load.Failed) _state.update { it.copy(message = R.string.error_save) }
+        }
+    }
+
+    fun openSaved(item: SavedItem) {
+        when (val target = item.target) {
+            is SavedTarget.Trip -> openTrip(target)
+            is SavedTarget.Line -> {
+                _state.update { it.copy(showSaved = false, panel = Panel.None) }
+                openLine(target.ref)
+            }
+            is SavedTarget.StopPoint -> {
+                _state.update { it.copy(showSaved = false, focus = Focus(target.stop.position, abovePanel = true)) }
+                onStopTapped(target.stop)
+            }
+        }
+    }
+
+    private fun openTrip(trip: SavedTarget.Trip) {
+        planJob?.cancel()
+        departuresJob?.cancel()
+        locationJob?.cancel()
+        _state.update {
+            it.copy(
+                showSaved = false,
+                from = trip.from,
+                to = trip.to,
+                time = TripTime.Now,
+                savedRides = trip.rides,
+                panel = Panel.Results(Load.Loading),
+                locating = false,
+            )
+        }
+        if (!trip.from.isMe && !trip.to.isMe) return plan()
+        _state.update { it.copy(locating = true) }
+        // No lugar do planJob, para fechar o painel também cancelar isto.
+        planJob = viewModelScope.launch {
+            val position = try {
+                location.current()
+            } finally {
+                _state.update { it.copy(locating = false) }
+            }
+            fun Place.updated() = if (isMe) position?.let { copy(position = it) } else this
+            _state.update {
+                it.copy(
+                    me = position ?: it.me,
+                    from = trip.from.updated(),
+                    to = trip.to.updated(),
+                    panel = if (position == null) Panel.None else it.panel,
+                    message = if (position == null) R.string.error_location else null,
+                )
+            }
+            if (position != null) plan()
+        }
+    }
+
+    /**
+     * Primeiro o trajeto guardado, se houver; depois quem chega mais cedo ou, com hora de chegada
+     * marcada, quem sai mais tarde.
+     */
+    private fun PlanPage.sorted(time: TripTime, saved: List<Ride>) = copy(
         itineraries = if (time.arriveBy) {
             itineraries.sortedWith(compareByDescending<Itinerary> { it.start }.thenBy { it.transfers })
         } else {
             itineraries.sortedWith(compareBy({ it.end }, { it.transfers }))
-        },
+        }.let { list -> if (saved.isEmpty()) list else list.sortedByDescending { it.uses(saved) } },
     )
 
     private suspend fun <T> attempt(block: suspend () -> T): Load<T> = try {
@@ -325,7 +476,7 @@ class MainViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as TransportesApp
-                MainViewModel(app.api, app.location, app.getString(R.string.my_location))
+                MainViewModel(app.api, app.location, app.saved, app.getString(R.string.my_location))
             }
         }
     }

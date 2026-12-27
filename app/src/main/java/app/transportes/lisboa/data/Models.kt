@@ -2,6 +2,7 @@ package app.transportes.lisboa.data
 
 import java.time.Instant
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /** Tipos de transporte mostrados na app. O Transitous distingue mais; ver [transitModeOf]. */
 enum class TransitMode { BUS, TRAM, SUBWAY, RAIL, FERRY }
@@ -17,25 +18,33 @@ fun transitModeOf(apiMode: String): TransitMode? = when (apiMode) {
     else -> null
 }
 
+@Serializable
 data class LatLon(val lat: Double, val lon: Double)
 
-/** Origem ou destino. Com [stopId], a rota começa ou acaba na própria paragem. */
+/**
+ * Origem ou destino. Com [stopId], a rota começa ou acaba na própria paragem. Com [isMe], é o
+ * sítio onde a pessoa está, e a posição tem de ser pedida outra vez quando se reabre.
+ */
+@Serializable
 data class Place(
     val name: String,
     val position: LatLon,
     val detail: String? = null,
     val stopId: String? = null,
     val mode: TransitMode? = null,
+    val isMe: Boolean = false,
 )
 
+@Serializable
 data class Stop(
     val id: String,
     val name: String,
     val position: LatLon,
-    val code: String?,
+    val code: String? = null,
     val modes: Set<TransitMode>,
 ) {
     /** O modo que dá a cor e o ícone: uma estação com autocarros à porta continua a ser estação. */
+    @Transient
     val mainMode: TransitMode =
         listOf(TransitMode.SUBWAY, TransitMode.RAIL, TransitMode.FERRY, TransitMode.TRAM)
             .firstOrNull { it in modes } ?: TransitMode.BUS
@@ -54,7 +63,12 @@ data class Departure(
     val color: String?,
     val textColor: String?,
     val track: String?,
-)
+    val tripId: String?,
+    val feed: String,
+    val direction: String?,
+) {
+    fun lineAt(stop: Stop) = LineRef(feed, line, mode, headsign, direction, color, stop)
+}
 
 data class Itinerary(
     val start: Instant,
@@ -82,11 +96,28 @@ data class Leg(
     val cancelled: Boolean,
     val intermediateStops: List<LegStop>,
     val path: List<LatLon>,
+    val tripId: String?,
+    val feed: String?,
+    val direction: String?,
 ) {
+    /** A carreira deste troço, vista da paragem onde se entra. */
+    fun lineRef(): LineRef? {
+        if (mode == null || feed == null || from.id == null) return null
+        val stop = Stop(from.id, from.name, from.position, from.code, setOf(mode))
+        return LineRef(feed, line, mode, headsign ?: return null, direction, color, stop)
+    }
+
     val durationMinutes: Long get() = minutesBetween(start, end)
 }
 
-data class LegStop(val name: String, val position: LatLon, val track: String?)
+data class LegStop(
+    val name: String,
+    val position: LatLon,
+    val track: String?,
+    val id: String? = null,
+    val code: String? = null,
+    val departure: Instant? = null,
+)
 
 data class PlanPage(
     val itineraries: List<Itinerary>,
@@ -108,6 +139,7 @@ data class ApiStop(
     val lon: Double,
     val stopCode: String? = null,
     val modes: List<String> = emptyList(),
+    val arrival: String? = null,
     val departure: String? = null,
     val scheduledDeparture: String? = null,
     val track: String? = null,
@@ -138,6 +170,10 @@ data class ApiStopTime(
     val mode: String,
     val realTime: Boolean = false,
     val headsign: String = "",
+    val tripTo: ApiStop? = null,
+    val tripId: String? = null,
+    val routeId: String? = null,
+    val directionId: String? = null,
     val routeColor: String? = null,
     val routeTextColor: String? = null,
     val displayName: String? = null,
@@ -171,7 +207,10 @@ data class ApiLeg(
     val startTime: String,
     val endTime: String,
     val headsign: String? = null,
+    val tripTo: ApiStop? = null,
+    val tripId: String? = null,
     val routeId: String? = null,
+    val directionId: String? = null,
     val routeColor: String? = null,
     val routeTextColor: String? = null,
     val agencyName: String? = null,
