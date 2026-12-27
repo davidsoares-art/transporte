@@ -124,6 +124,8 @@ data class PlanPage(
     val direct: List<Itinerary>,
     val previousCursor: String?,
     val nextCursor: String?,
+    /** O limite a pé com que esta página foi pedida; ver [PlanRequest]. */
+    val walkLimitSeconds: Int? = null,
 )
 
 private fun minutesBetween(a: Instant, b: Instant): Long = (b.epochSecond - a.epochSecond + 30) / 60
@@ -221,6 +223,8 @@ data class ApiLeg(
     val cancelled: Boolean = false,
     val intermediateStops: List<ApiStop>? = null,
     val legGeometry: ApiGeometry? = null,
+    /** Outras formas de fazer este troço: a pé até à paragem, viagem e a pé desde a paragem. */
+    val alternatives: List<List<ApiLeg>>? = null,
 )
 
 @Serializable

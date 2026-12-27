@@ -1,0 +1,746 @@
+{
+ "direct": [],
+ "itineraries": [
+  {
+   "startTime": "2026-12-28T09:06:00Z",
+   "endTime": "2026-12-28T09:47:00Z",
+   "transfers": 2,
+   "legs": [
+    {
+     "mode": "WALK",
+     "startTime": "2026-12-28T09:06:00Z",
+     "endTime": "2026-12-28T09:10:00Z",
+     "from": {
+      "name": "START",
+      "lat": 38.679,
+      "lon": -9.1565
+     },
+     "to": {
+      "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+      "stopId": "pt-Carris-Metropolitana_320047",
+      "lat": 38.679176000000005,
+      "lon": -9.15863
+     }
+    },
+    {
+     "mode": "BUS",
+     "startTime": "2026-12-28T09:10:00Z",
+     "endTime": "2026-12-28T09:17:00Z",
+     "headsign": "Charneca da Caparica (Tremoceira)",
+     "routeId": "pt-Carris-Metropolitana_[YA15B]3012_1",
+     "tripId": "20261228_09:05_pt-Carris-Metropolitana_[S3LWY][YA15B]3012_1_1_0900_0929_0_FER_DU",
+     "agencyName": "Carris Metropolitana",
+     "displayName": "3012",
+     "routeShortName": "3012",
+     "routeLongName": "Cacilhas (Terminal) - Charneca da Caparica (Tremoceira)",
+     "from": {
+      "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+      "stopId": "pt-Carris-Metropolitana_320047",
+      "lat": 38.679176000000005,
+      "lon": -9.15863
+     },
+     "to": {
+      "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+      "stopId": "pt-Carris-Metropolitana_320276",
+      "lat": 38.66662,
+      "lon": -9.180547
+     },
+     "alternatives": [
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:00:00Z",
+        "endTime": "2026-12-28T09:04:00Z",
+        "from": {
+         "name": "START",
+         "lat": 38.679,
+         "lon": -9.1565
+        },
+        "to": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T09:04:00Z",
+        "endTime": "2026-12-28T09:12:00Z",
+        "headsign": "Marisol",
+        "routeId": "pt-Carris-Metropolitana_[YA15B]3507_0",
+        "tripId": "20261228_08:55_pt-Carris-Metropolitana_[S3LWY][YA15B]3507_0_1_0830_0859_0_FER_DU",
+        "agencyName": "Carris Metropolitana",
+        "displayName": "3507",
+        "routeShortName": "3507",
+        "routeLongName": "Cacilhas (Terminal) - Marisol",
+        "from": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        },
+        "to": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:12:00Z",
+        "endTime": "2026-12-28T09:14:00Z",
+        "from": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        },
+        "to": {
+         "name": "Pragal",
+         "stopId": "pt-Fergatus_FTStop4",
+         "lat": 38.665670000000006,
+         "lon": -9.17947
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T08:51:00Z",
+        "endTime": "2026-12-28T08:55:00Z",
+        "from": {
+         "name": "START",
+         "lat": 38.679,
+         "lon": -9.1565
+        },
+        "to": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T08:55:00Z",
+        "endTime": "2026-12-28T09:03:00Z",
+        "headsign": "Costa da Caparica (Terminal)",
+        "routeId": "pt-Carris-Metropolitana_[YA15B]3022_0",
+        "tripId": "20261228_08:50_pt-Carris-Metropolitana_[S3LWY][YA15B]3022_0_2_0830_0859_1_FER_DU",
+        "agencyName": "Carris Metropolitana",
+        "displayName": "3022",
+        "routeShortName": "3022",
+        "routeLongName": "Costa da Caparica (Terminal) - Cacilhas (Terminal)",
+        "from": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        },
+        "to": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_327998",
+         "lat": 38.66671000000001,
+         "lon": -9.180310999999998
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:03:00Z",
+        "endTime": "2026-12-28T09:05:00Z",
+        "from": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_327998",
+         "lat": 38.66671000000001,
+         "lon": -9.180310999999998
+        },
+        "to": {
+         "name": "Pragal",
+         "stopId": "pt-Fergatus_FTStop4",
+         "lat": 38.665670000000006,
+         "lon": -9.17947
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T08:47:00Z",
+        "endTime": "2026-12-28T08:51:00Z",
+        "from": {
+         "name": "START",
+         "lat": 38.679,
+         "lon": -9.1565
+        },
+        "to": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T08:51:00Z",
+        "endTime": "2026-12-28T09:01:00Z",
+        "headsign": "Trafaria (Terminal)",
+        "routeId": "pt-Carris-Metropolitana_[YA15B]3009_0",
+        "tripId": "20261228_08:45_pt-Carris-Metropolitana_[S3LWY][YA15B]3009_0_1_0830_0859_0_FER_DU",
+        "agencyName": "Carris Metropolitana",
+        "displayName": "3009",
+        "routeShortName": "3009",
+        "routeLongName": "Cacilhas (Terminal) - Trafaria (Terminal)",
+        "from": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        },
+        "to": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:01:00Z",
+        "endTime": "2026-12-28T09:03:00Z",
+        "from": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        },
+        "to": {
+         "name": "Pragal",
+         "stopId": "pt-Fergatus_FTStop4",
+         "lat": 38.665670000000006,
+         "lon": -9.17947
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T08:48:00Z",
+        "endTime": "2026-12-28T08:52:00Z",
+        "from": {
+         "name": "START",
+         "lat": 38.679,
+         "lon": -9.1565
+        },
+        "to": {
+         "name": "ALMADA (R RAINHA D LEONOR) PARQUE URBANO",
+         "stopId": "pt-Carris-Metropolitana_320058",
+         "lat": 38.677386999999996,
+         "lon": -9.156244000000001
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T08:52:00Z",
+        "endTime": "2026-12-28T09:08:00Z",
+        "headsign": "Bairro Fundo Fomento",
+        "routeId": "pt-Carris-Metropolitana_[YA15B]3007_0",
+        "tripId": "20261228_08:45_pt-Carris-Metropolitana_[S3LWY][YA15B]3007_0_2_0830_0859_0_FER_DU",
+        "agencyName": "Carris Metropolitana",
+        "displayName": "3007",
+        "routeShortName": "3007",
+        "routeLongName": "Bairro Fundo Fomento - Cacilhas (Terminal)",
+        "from": {
+         "name": "ALMADA (R RAINHA D LEONOR) PARQUE URBANO",
+         "stopId": "pt-Carris-Metropolitana_320058",
+         "lat": 38.677386999999996,
+         "lon": -9.156244000000001
+        },
+        "to": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_327998",
+         "lat": 38.66671000000001,
+         "lon": -9.180310999999998
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:08:00Z",
+        "endTime": "2026-12-28T09:10:00Z",
+        "from": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_327998",
+         "lat": 38.66671000000001,
+         "lon": -9.180310999999998
+        },
+        "to": {
+         "name": "Pragal",
+         "stopId": "pt-Fergatus_FTStop4",
+         "lat": 38.665670000000006,
+         "lon": -9.17947
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T08:36:00Z",
+        "endTime": "2026-12-28T08:40:00Z",
+        "from": {
+         "name": "START",
+         "lat": 38.679,
+         "lon": -9.1565
+        },
+        "to": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T08:40:00Z",
+        "endTime": "2026-12-28T08:47:00Z",
+        "headsign": "Fonte da Telha",
+        "routeId": "pt-Carris-Metropolitana_[YA15B]3012_0",
+        "tripId": "20261228_08:35_pt-Carris-Metropolitana_[S3LWY][YA15B]3012_0_1_0830_0859_0_FER_DU",
+        "agencyName": "Carris Metropolitana",
+        "displayName": "3012",
+        "routeShortName": "3012",
+        "routeLongName": "Cacilhas (Terminal) - Fonte da Telha",
+        "from": {
+         "name": "AV D NUNO ÁLV PEREIRA PÇA S J BAPTISTA",
+         "stopId": "pt-Carris-Metropolitana_320047",
+         "lat": 38.679176000000005,
+         "lon": -9.15863
+        },
+        "to": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T08:47:00Z",
+        "endTime": "2026-12-28T08:49:00Z",
+        "from": {
+         "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+         "stopId": "pt-Carris-Metropolitana_320276",
+         "lat": 38.66662,
+         "lon": -9.180547
+        },
+        "to": {
+         "name": "Pragal",
+         "stopId": "pt-Fergatus_FTStop4",
+         "lat": 38.665670000000006,
+         "lon": -9.17947
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "mode": "WALK",
+     "startTime": "2026-12-28T09:17:00Z",
+     "endTime": "2026-12-28T09:19:00Z",
+     "from": {
+      "name": "PRAGAL (AV TORRADO SILVA) ESTAÇÃO",
+      "stopId": "pt-Carris-Metropolitana_320276",
+      "lat": 38.66662,
+      "lon": -9.180547
+     },
+     "to": {
+      "name": "Pragal",
+      "stopId": "pt-Fergatus_FTStop4",
+      "lat": 38.665670000000006,
+      "lon": -9.17947
+     }
+    },
+    {
+     "mode": "REGIONAL_RAIL",
+     "startTime": "2026-12-28T09:19:00Z",
+     "endTime": "2026-12-28T09:30:00Z",
+     "headsign": "Roma-Areeiro",
+     "routeId": "pt-Fergatus_A_1",
+     "tripId": "20261228_09:03_pt-Fergatus_3053",
+     "agencyName": "Fertagus",
+     "displayName": "Fertagus",
+     "routeShortName": "Fertagus",
+     "routeLongName": "Lisboa - Coina",
+     "from": {
+      "name": "Pragal",
+      "stopId": "pt-Fergatus_FTStop4",
+      "lat": 38.665670000000006,
+      "lon": -9.17947
+     },
+     "to": {
+      "name": "Sete-Rios",
+      "stopId": "pt-Fergatus_FTStop6",
+      "lat": 38.740210000000005,
+      "lon": -9.16699
+     }
+    },
+    {
+     "mode": "WALK",
+     "startTime": "2026-12-28T09:30:00Z",
+     "endTime": "2026-12-28T09:33:00Z",
+     "from": {
+      "name": "Sete-Rios",
+      "stopId": "pt-Fergatus_FTStop6",
+      "lat": 38.740210000000005,
+      "lon": -9.16699
+     },
+     "to": {
+      "name": "R. Dr. António Granjo",
+      "stopId": "pt-Carris_1602",
+      "lat": 38.738640000000004,
+      "lon": -9.164586000000002
+     }
+    },
+    {
+     "mode": "BUS",
+     "startTime": "2026-12-28T09:33:00Z",
+     "endTime": "2026-12-28T09:36:00Z",
+     "headsign": "Marquês Pombal",
+     "routeId": "pt-Carris_108_0",
+     "tripId": "20261228_09:04_pt-Carris_5961_20260606_108_0_6",
+     "agencyName": "Carris",
+     "displayName": "746",
+     "routeShortName": "746",
+     "routeLongName": "Marquês Pombal - Estação Damaia",
+     "from": {
+      "name": "R. Dr. António Granjo",
+      "stopId": "pt-Carris_1602",
+      "lat": 38.738640000000004,
+      "lon": -9.164586000000002
+     },
+     "to": {
+      "name": "Pç. Espanha",
+      "stopId": "pt-Carris_1506",
+      "lat": 38.73839000000001,
+      "lon": -9.158484000000001
+     },
+     "alternatives": [
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:30:00Z",
+        "endTime": "2026-12-28T09:32:00Z",
+        "from": {
+         "name": "Sete-Rios",
+         "stopId": "pt-Fergatus_FTStop6",
+         "lat": 38.740210000000005,
+         "lon": -9.16699
+        },
+        "to": {
+         "name": "Sete Rios",
+         "stopId": "pt-Carris_1610",
+         "lat": 38.74083,
+         "lon": -9.168121999999999
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T09:32:00Z",
+        "endTime": "2026-12-28T09:37:00Z",
+        "headsign": "Alameda D. A. Henriques",
+        "routeId": "pt-Carris_164_0",
+        "tripId": "20261228_09:15_pt-Carris_3742_20260606_164_0_8",
+        "agencyName": "Carris",
+        "displayName": "716",
+        "routeShortName": "716",
+        "routeLongName": "Alameda D. A. Henriques - Benfica",
+        "from": {
+         "name": "Sete Rios",
+         "stopId": "pt-Carris_1610",
+         "lat": 38.74083,
+         "lon": -9.168121999999999
+        },
+        "to": {
+         "name": "Pç. Espanha",
+         "stopId": "pt-Carris_1508",
+         "lat": 38.73821300000001,
+         "lon": -9.158907999999998
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:37:00Z",
+        "endTime": "2026-12-28T09:49:00Z",
+        "from": {
+         "name": "Pç. Espanha",
+         "stopId": "pt-Carris_1508",
+         "lat": 38.73821300000001,
+         "lon": -9.158907999999998
+        },
+        "to": {
+         "name": "END",
+         "lat": 38.744,
+         "lon": -9.161
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:34:00Z",
+        "endTime": "2026-12-28T09:37:00Z",
+        "from": {
+         "name": "Sete-Rios",
+         "stopId": "pt-Fergatus_FTStop6",
+         "lat": 38.740210000000005,
+         "lon": -9.16699
+        },
+        "to": {
+         "name": "Jardim Zoológico",
+         "stopId": "pt-Metro-Lisboa_JZ",
+         "lat": 38.74217600000001,
+         "lon": -9.168724
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": "2026-12-28T09:37:00Z",
+        "endTime": "2026-12-28T09:38:00Z",
+        "headsign": "Santa Apolónia",
+        "routeId": "pt-Metro-Lisboa_A",
+        "tripId": "20261228_09:23_pt-Metro-Lisboa_I2_21092026_A_A65_I2-tRB-SP_3_9.A7",
+        "agencyName": "Metropolitano de Lisboa, E.P.E.",
+        "displayName": "Az",
+        "routeShortName": "Az",
+        "routeLongName": "Azul",
+        "from": {
+         "name": "Jardim Zoológico",
+         "stopId": "pt-Metro-Lisboa_JZ",
+         "lat": 38.74217600000001,
+         "lon": -9.168724
+        },
+        "to": {
+         "name": "Praça de Espanha",
+         "stopId": "pt-Metro-Lisboa_PE",
+         "lat": 38.73767,
+         "lon": -9.158451
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:38:00Z",
+        "endTime": "2026-12-28T09:51:00Z",
+        "from": {
+         "name": "Praça de Espanha",
+         "stopId": "pt-Metro-Lisboa_PE",
+         "lat": 38.73767,
+         "lon": -9.158451
+        },
+        "to": {
+         "name": "END",
+         "lat": 38.744,
+         "lon": -9.161
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:33:00Z",
+        "endTime": "2026-12-28T09:35:00Z",
+        "from": {
+         "name": "Sete-Rios",
+         "stopId": "pt-Fergatus_FTStop6",
+         "lat": 38.740210000000005,
+         "lon": -9.16699
+        },
+        "to": {
+         "name": "Sete Rios",
+         "stopId": "pt-Carris_1603",
+         "lat": 38.741768,
+         "lon": -9.1676035
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T09:35:00Z",
+        "endTime": "2026-12-28T09:40:00Z",
+        "headsign": "Poço Bispo",
+        "routeId": "pt-Carris_118_0",
+        "tripId": "20261228_09:34_pt-Carris_6693_20260606_118_0_4",
+        "agencyName": "Carris",
+        "displayName": "755",
+        "routeShortName": "755",
+        "routeLongName": "Poço Bispo - Sete Rios",
+        "from": {
+         "name": "Sete Rios",
+         "stopId": "pt-Carris_1603",
+         "lat": 38.741768,
+         "lon": -9.1676035
+        },
+        "to": {
+         "name": "Universidade Católica",
+         "stopId": "pt-Carris_12705",
+         "lat": 38.748047,
+         "lon": -9.165175
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:40:00Z",
+        "endTime": "2026-12-28T09:50:00Z",
+        "from": {
+         "name": "Universidade Católica",
+         "stopId": "pt-Carris_12705",
+         "lat": 38.748047,
+         "lon": -9.165175
+        },
+        "to": {
+         "name": "END",
+         "lat": 38.744,
+         "lon": -9.161
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:30:00Z",
+        "endTime": "2026-12-28T09:40:00Z",
+        "from": {
+         "name": "Sete-Rios",
+         "stopId": "pt-Fergatus_FTStop6",
+         "lat": 38.740210000000005,
+         "lon": -9.16699
+        },
+        "to": {
+         "name": "Av. Calouste Gulbenkian (Viaduto)",
+         "stopId": "pt-Carris_1511",
+         "lat": 38.73610300000001,
+         "lon": -9.160212999999999
+        }
+       },
+       {
+        "mode": "BUS",
+        "startTime": "2026-12-28T09:40:00Z",
+        "endTime": "2026-12-28T09:42:00Z",
+        "headsign": "Olaias",
+        "routeId": "pt-Carris_175_0",
+        "tripId": "20261228_09:24_pt-Carris_6721_20260606_175_0_7",
+        "agencyName": "Carris",
+        "displayName": "756",
+        "routeShortName": "756",
+        "routeLongName": "Olaias - Junqueira",
+        "from": {
+         "name": "Av. Calouste Gulbenkian (Viaduto)",
+         "stopId": "pt-Carris_1511",
+         "lat": 38.73610300000001,
+         "lon": -9.160212999999999
+        },
+        "to": {
+         "name": "Pç. Espanha / Av. Berna",
+         "stopId": "pt-Carris_1504",
+         "lat": 38.737790000000004,
+         "lon": -9.155542000000002
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:42:00Z",
+        "endTime": "2026-12-28T09:55:00Z",
+        "from": {
+         "name": "Pç. Espanha / Av. Berna",
+         "stopId": "pt-Carris_1504",
+         "lat": 38.737790000000004,
+         "lon": -9.155542000000002
+        },
+        "to": {
+         "name": "END",
+         "lat": 38.744,
+         "lon": -9.161
+        }
+       }
+      ],
+      [
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:39:00Z",
+        "endTime": "2026-12-28T09:42:00Z",
+        "from": {
+         "name": "Sete-Rios",
+         "stopId": "pt-Fergatus_FTStop6",
+         "lat": 38.740210000000005,
+         "lon": -9.16699
+        },
+        "to": {
+         "name": "Jardim Zoológico",
+         "stopId": "pt-Metro-Lisboa_JZ",
+         "lat": 38.74217600000001,
+         "lon": -9.168724
+        }
+       },
+       {
+        "mode": "SUBWAY",
+        "startTime": "2026-12-28T09:42:00Z",
+        "endTime": "2026-12-28T09:43:00Z",
+        "headsign": "Santa Apolónia",
+        "routeId": "pt-Metro-Lisboa_A",
+        "tripId": "20261228_09:28_pt-Metro-Lisboa_I2_21092026_A_A65_I2-tRB-SP_3_10.A7",
+        "agencyName": "Metropolitano de Lisboa, E.P.E.",
+        "displayName": "Az",
+        "routeShortName": "Az",
+        "routeLongName": "Azul",
+        "from": {
+         "name": "Jardim Zoológico",
+         "stopId": "pt-Metro-Lisboa_JZ",
+         "lat": 38.74217600000001,
+         "lon": -9.168724
+        },
+        "to": {
+         "name": "Praça de Espanha",
+         "stopId": "pt-Metro-Lisboa_PE",
+         "lat": 38.73767,
+         "lon": -9.158451
+        }
+       },
+       {
+        "mode": "WALK",
+        "startTime": "2026-12-28T09:43:00Z",
+        "endTime": "2026-12-28T09:56:00Z",
+        "from": {
+         "name": "Praça de Espanha",
+         "stopId": "pt-Metro-Lisboa_PE",
+         "lat": 38.73767,
+         "lon": -9.158451
+        },
+        "to": {
+         "name": "END",
+         "lat": 38.744,
+         "lon": -9.161
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "mode": "WALK",
+     "startTime": "2026-12-28T09:36:00Z",
+     "endTime": "2026-12-28T09:47:00Z",
+     "from": {
+      "name": "Pç. Espanha",
+      "stopId": "pt-Carris_1506",
+      "lat": 38.73839000000001,
+      "lon": -9.158484000000001
+     },
+     "to": {
+      "name": "END",
+      "lat": 38.744,
+      "lon": -9.161
+     }
+    }
+   ]
+  }
+ ],
+ "previousPageCursor": "P",
+ "nextPageCursor": "N"
+}

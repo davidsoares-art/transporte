@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -56,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -132,6 +134,7 @@ fun MainScreen(viewModel: MainViewModel) {
     BackHandler(enabled = state.panel != Panel.None) { viewModel.closePanel() }
 
     var showTime by rememberSaveable { mutableStateOf(false) }
+    var showOptions by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var mapFailed by remember { mutableStateOf(false) }
     var mapReload by remember { mutableIntStateOf(0) }
@@ -174,6 +177,7 @@ fun MainScreen(viewModel: MainViewModel) {
                 onEdit = viewModel::edit,
                 onSwap = viewModel::swap,
                 onTime = { showTime = true },
+                onOptions = { showOptions = true },
             )
             if (mapFailed) {
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.errorContainer) {
@@ -284,6 +288,13 @@ fun MainScreen(viewModel: MainViewModel) {
             onDismiss = { showTime = false },
         )
     }
+    if (showOptions) {
+        OptionsDialog(
+            initial = state.options,
+            onConfirm = { showOptions = false; viewModel.setOptions(it) },
+            onDismiss = { showOptions = false },
+        )
+    }
     if (showAbout) AboutDialog { showAbout = false }
 }
 
@@ -309,6 +320,7 @@ private fun TripCard(
     onEdit: (Field) -> Unit,
     onSwap: () -> Unit,
     onTime: () -> Unit,
+    onOptions: () -> Unit,
 ) {
     Surface(shape = RoundedCornerShape(16.dp), shadowElevation = 6.dp) {
         if (state.from == null && state.to == null) {
@@ -341,23 +353,30 @@ private fun TripCard(
             }
             if (state.from != null && state.to != null) {
                 HorizontalDivider()
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onTime)
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(Icons.Filled.Schedule, null, Modifier.size(18.dp), MaterialTheme.colorScheme.primary)
-                    Text(
-                        tripTimeLabel(state.time),
-                        Modifier.padding(start = 10.dp),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                Row(Modifier.fillMaxWidth()) {
+                    CardAction(Icons.Filled.Schedule, tripTimeLabel(state.time), Modifier.weight(1f), onTime)
+                    CardAction(Icons.Filled.Tune, optionsLabel(state.options), Modifier.weight(1f), onOptions)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CardAction(icon: ImageVector, text: String, modifier: Modifier, onClick: () -> Unit) {
+    Row(
+        modifier.clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, Modifier.size(18.dp), MaterialTheme.colorScheme.primary)
+        Text(
+            text,
+            Modifier.padding(start = 10.dp),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 
@@ -416,10 +435,12 @@ private fun PanelContent(state: UiState, saved: List<SavedItem>, viewModel: Main
             is Panel.Results -> ResultsPanel(
                 panel.page,
                 savedRides = state.savedRides,
+                options = state.options,
                 save = saveTrip(state.savedRides),
                 onOpen = { viewModel.open(it) },
                 onMore = viewModel::more,
                 onRetry = viewModel::plan,
+                onAllOperators = { viewModel.setOptions(state.options.copy(operators = emptySet())) },
                 onClose = viewModel::closePanel,
             )
             is Panel.Detail -> DetailPanel(

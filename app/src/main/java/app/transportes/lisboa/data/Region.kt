@@ -25,23 +25,26 @@ val REGION = Bounds(south = 38.35, west = -9.55, north = 39.10, east = -8.60)
 val LISBON = LatLon(38.7000, -9.1450)
 
 /**
- * Operadores incluídos na app, pelo prefixo que o Transitous põe em cada identificador.
- * "Fergatus" está mesmo assim na lista deles.
+ * Operadores incluídos na app. [feeds] é o prefixo que o Transitous põe em cada identificador
+ * ("Fergatus" está mesmo assim na lista deles) e [modes] os modos em que lá aparecem.
  */
-private val OPERATOR_FEEDS = setOf(
-    "pt-Carris",
-    "pt-Carris-Metropolitana",
-    "pt-Metro-Lisboa",
-    "pt-Comboios-de-Portugal(CP)",
-    "pt-Fergatus",
-    "pt-Fertagus",
-    "pt-Metro-Transportes-do-Sul",
-    "pt-Transtejo-Soflusa",
-)
+enum class Operator(val label: String, val feeds: Set<String>, val modes: Set<String>) {
+    CARRIS("Carris", setOf("pt-Carris"), setOf("BUS", "TRAM")),
+    CARRIS_METROPOLITANA("Carris Metropolitana", setOf("pt-Carris-Metropolitana"), setOf("BUS")),
+    METRO("Metro de Lisboa", setOf("pt-Metro-Lisboa"), setOf("SUBWAY")),
+    // Não usar "RAIL": no Transitous inclui também o metro.
+    CP(
+        "CP", setOf("pt-Comboios-de-Portugal(CP)"),
+        setOf("SUBURBAN", "REGIONAL_RAIL", "LONG_DISTANCE", "HIGHSPEED_RAIL", "NIGHT_RAIL"),
+    ),
+    FERTAGUS("Fertagus", setOf("pt-Fergatus", "pt-Fertagus"), setOf("REGIONAL_RAIL")),
+    MTS("Metro Transportes do Sul", setOf("pt-Metro-Transportes-do-Sul"), setOf("TRAM")),
+    TRANSTEJO("Transtejo Soflusa", setOf("pt-Transtejo-Soflusa"), setOf("FERRY")),
+}
 
 fun feedOf(id: String): String = id.substringBefore('_')
 
-fun isIncludedFeed(id: String?): Boolean = id != null && feedOf(id) in OPERATOR_FEEDS
+fun isIncludedFeed(id: String?): Boolean = id != null && Operator.entries.any { feedOf(id) in it.feeds }
 
 /** Quadrado do mapa pedido de uma só vez, para reutilizar respostas em vez de repetir pedidos. */
 data class Cell(val x: Int, val y: Int) {

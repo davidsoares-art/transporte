@@ -57,6 +57,7 @@ import app.transportes.lisboa.data.Leg
 import app.transportes.lisboa.data.Place
 import app.transportes.lisboa.data.PlanPage
 import app.transportes.lisboa.data.Ride
+import app.transportes.lisboa.data.SearchOptions
 import app.transportes.lisboa.data.TransitMode
 import app.transportes.lisboa.data.uses
 import java.time.Instant
@@ -287,12 +288,15 @@ private fun untilText(time: Instant, now: Instant): String {
 fun ResultsPanel(
     page: Load<PlanPage>,
     savedRides: List<Ride>,
+    options: SearchOptions,
     save: SaveButton?,
     onOpen: (Itinerary) -> Unit,
     onMore: (later: Boolean) -> Unit,
     onRetry: () -> Unit,
+    onAllOperators: () -> Unit,
     onClose: () -> Unit,
 ) {
+    val filtered = options.operators.isNotEmpty()
     Column {
         PanelHeader(stringResource(R.string.routes), save = save, onClose = onClose)
         when (page) {
@@ -301,14 +305,23 @@ fun ResultsPanel(
             is Load.Ready -> {
                 val plan = page.value
                 LazyColumn {
-                    if (plan.itineraries.isEmpty() && plan.direct.isEmpty()) {
+                    if (plan.itineraries.isEmpty() && filtered) {
+                        item {
+                            Hint(stringResource(R.string.no_routes_operators))
+                            TextButton(onClick = onAllOperators, Modifier.padding(horizontal = 8.dp)) {
+                                Text(stringResource(R.string.search_all_operators))
+                            }
+                        }
+                    } else if (plan.itineraries.isEmpty() && plan.direct.isEmpty()) {
                         item { Hint(stringResource(R.string.no_routes)) }
                     }
                     if (savedRides.isNotEmpty() && plan.itineraries.isNotEmpty() && plan.itineraries.none { it.uses(savedRides) }) {
-                        item { Hint(stringResource(R.string.saved_trip_missing)) }
+                        item { Hint(stringResource(if (filtered) R.string.saved_trip_missing_operators else R.string.saved_trip_missing)) }
                     }
-                    items(plan.direct) { ItineraryRow(it, false, onOpen) }
+                    if (!options.lessWalking) items(plan.direct) { ItineraryRow(it, false, onOpen) }
                     items(plan.itineraries) { ItineraryRow(it, savedRides.isNotEmpty() && it.uses(savedRides), onOpen) }
+                    // Quem quer andar menos não quer ver primeiro o caminho todo a pé.
+                    if (options.lessWalking) items(plan.direct) { ItineraryRow(it, false, onOpen) }
                     item {
                         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                             TextButton(onClick = { onMore(false) }, enabled = plan.previousCursor != null) {

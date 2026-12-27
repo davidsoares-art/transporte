@@ -86,17 +86,31 @@ class TransitousApi(
         return get("v6/stoptimes", ::parseDepartures, *params.toTypedArray())
     }
 
-    suspend fun plan(from: Place, to: Place, time: TripTime, cursor: String? = null): PlanPage {
+    suspend fun plan(request: PlanRequest): PlanPage {
+        val (from, to, time, options) = request
+        val modes = if (options.operators.isEmpty()) {
+            "BUS,$STATION_MODES"
+        } else {
+            options.operators.flatMap { it.modes }.distinct().joinToString(",")
+        }
         val params = mutableListOf(
             "fromPlace" to (from.stopId ?: from.position.query()),
             "toPlace" to (to.stopId ?: to.position.query()),
-            "transitModes" to "BUS,$STATION_MODES",
+            "transitModes" to modes,
             "arriveBy" to time.arriveBy.toString(),
             "detailedTransfers" to "true",
         )
+        // Parte da resposta vai ser posta de lado ou para o fim, por isso pede-se mais.
+        if (options.sharesModes || options.lessWalking) params += "numItineraries" to "12"
+        if (options.sharesModes) params += "numLegAlternatives" to "5"
+        request.walkLimitSeconds?.let {
+            params += "maxPreTransitTime" to it.toString()
+            params += "maxPostTransitTime" to it.toString()
+        }
         time.instant?.let { params += "time" to it.toString() }
-        cursor?.let { params += "pageCursor" to it }
-        return get("v6/plan", { parsePlan(it, from.name, to.name) }, *params.toTypedArray())
+        request.cursor?.let { params += "pageCursor" to it }
+        return get("v6/plan", { parsePlan(it, from.name, to.name, time, options) }, *params.toTypedArray())
+            .copy(walkLimitSeconds = request.walkLimitSeconds)
     }
 
     private suspend fun <T> get(path: String, parse: (String) -> T, vararg query: Pair<String, String>): T {
@@ -193,15 +207,64 @@ internal fun parseDepartures(body: String): List<Departure> =
         )
     }
 
-internal fun parsePlan(body: String, fromName: String, toName: String): PlanPage {
+internal fun parsePlan(
+    body: String,
+    fromName: String,
+    toName: String,
+    time: TripTime = TripTime.Now,
+    options: SearchOptions = SearchOptions(),
+    now: Instant = Instant.now(),
+): PlanPage {
     val plan = json.decodeFromString<ApiPlan>(body)
-    fun ApiItinerary.usable() = legs.all { it.mode == "WALK" || isIncludedFeed(it.routeId) }
+    val order = itineraryOrder(time, options)
     return PlanPage(
-        itineraries = plan.itineraries.filter { it.usable() }.map { it.toItinerary(fromName, toName) },
-        direct = plan.direct.filter { it.usable() }.map { it.toItinerary(fromName, toName) },
+        itineraries = plan.itineraries.mapNotNull { original ->
+            original.withOnly(options)
+                .filter { it === original || it.fits(original, time, now) }
+                .map { it.toItinerary(fromName, toName) }
+                .minWithOrNull(order)
+        }.distinct(),
+        direct = plan.direct.filter { it.legs.all { leg -> leg.mode == "WALK" } }.map { it.toItinerary(fromName, toName) },
         previousCursor = plan.previousPageCursor?.ifBlank { null },
         nextCursor = plan.nextPageCursor?.ifBlank { null },
     )
+}
+
+/**
+ * As versões deste trajeto só com operadores escolhidos. Um troço de outro operador é trocado pelas
+ * alternativas que o serviço dá para ele; sem isto, um autocarro mais rápido da Carris esconderia o
+ * trajeto de metro que a pessoa quer ver.
+ */
+private fun ApiItinerary.withOnly(options: SearchOptions): List<ApiItinerary> {
+    fun ApiLeg.allowed() = mode == "WALK" || options.allows(routeId?.let(::feedOf))
+    if (legs.all { it.allowed() }) return listOf(this)
+    var versions = listOf(emptyList<ApiLeg>())
+    var index = 0
+    while (index < legs.size) {
+        val leg = legs[index++]
+        if (leg.allowed()) {
+            versions = versions.map { it + leg }
+            continue
+        }
+        val replacements = leg.alternatives.orEmpty().filter { legs -> legs.all { it.allowed() && !it.cancelled } }
+        // A alternativa já traz os seus troços a pé, no lugar dos que estavam antes e depois.
+        versions = versions.flatMap { done ->
+            val kept = if (done.lastOrNull()?.mode == "WALK") done.dropLast(1) else done
+            replacements.map { kept + it }
+        }
+        if (legs.getOrNull(index)?.mode == "WALK") index++
+    }
+    return versions.map { copy(startTime = it.first().startTime, endTime = it.last().endTime, legs = it) }
+}
+
+/** Cada alternativa conta com os vizinhos originais: trocando várias, as horas podem deixar de encaixar. */
+private fun ApiItinerary.fits(original: ApiItinerary, time: TripTime, now: Instant): Boolean {
+    val inOrder = legs.zipWithNext().all { (a, b) -> parseInstant(a.endTime) <= parseInstant(b.startTime) }
+    return inOrder && if (time.arriveBy) {
+        parseInstant(endTime) <= maxOf(time.instant ?: now, parseInstant(original.endTime))
+    } else {
+        parseInstant(startTime) >= minOf(time.instant ?: now, parseInstant(original.startTime))
+    }
 }
 
 internal fun parseTrip(body: String): Itinerary = json.decodeFromString<ApiItinerary>(body).toItinerary("", "")

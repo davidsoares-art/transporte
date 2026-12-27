@@ -22,9 +22,13 @@ import app.transportes.lisboa.data.Ride
 import app.transportes.lisboa.data.SavedItem
 import app.transportes.lisboa.data.SavedStore
 import app.transportes.lisboa.data.SavedTarget
+import app.transportes.lisboa.data.SearchOptions
+import app.transportes.lisboa.data.SearchOptionsStore
 import app.transportes.lisboa.data.Stop
 import app.transportes.lisboa.data.TransitousApi
+import app.transportes.lisboa.data.TripSearch
 import app.transportes.lisboa.data.TripTime
+import app.transportes.lisboa.data.itineraryOrder
 import app.transportes.lisboa.data.uses
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -70,6 +74,7 @@ data class UiState(
     val from: Place? = null,
     val to: Place? = null,
     val time: TripTime = TripTime.Now,
+    val options: SearchOptions = SearchOptions(),
     val editing: Field? = null,
     val query: String = "",
     val suggestions: Load<List<Place>>? = null,
@@ -90,9 +95,12 @@ class MainViewModel(
     private val api: TransitousApi,
     private val location: LocationProvider,
     private val store: SavedStore,
+    private val optionsStore: SearchOptionsStore,
     private val myLocationName: String,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(UiState())
+    private val trips = TripSearch(api::plan)
+
+    private val _state = MutableStateFlow(UiState(options = optionsStore.load()))
     val state: StateFlow<UiState> = _state.asStateFlow()
 
     private val _stations = MutableStateFlow<List<Stop>>(emptyList())
@@ -262,6 +270,13 @@ class MainViewModel(
         plan()
     }
 
+    fun setOptions(options: SearchOptions) {
+        if (options == _state.value.options) return
+        optionsStore.save(options)
+        _state.update { it.copy(options = options) }
+        plan()
+    }
+
     /** Com [field], usa a posição como origem ou destino; sem ele, só a mostra no mapa. */
     fun useMyLocation(field: Field?) {
         locationJob?.cancel()
@@ -294,7 +309,7 @@ class MainViewModel(
         planJob?.cancel()
         _state.update { it.copy(panel = Panel.Results(Load.Loading)) }
         planJob = viewModelScope.launch {
-            val result = attempt { api.plan(from, to, s.time).sorted(s.time, s.savedRides) }
+            val result = attempt { trips.first(from, to, s.time, s.options).sorted(s) }
             _state.update { it.copy(panel = Panel.Results(result)) }
         }
     }
@@ -304,11 +319,10 @@ class MainViewModel(
         val from = s.from ?: return
         val to = s.to ?: return
         val current = ((s.panel as? Panel.Results)?.page as? Load.Ready)?.value ?: return
-        val cursor = (if (later) current.nextCursor else current.previousCursor) ?: return
         planJob?.cancel()
         _state.update { it.copy(panel = Panel.Results(Load.Loading)) }
         planJob = viewModelScope.launch {
-            val result = when (val page = attempt { api.plan(from, to, s.time, cursor) }) {
+            val result = when (val page = attempt { trips.more(from, to, s.time, s.options, current, later) }) {
                 is Load.Ready -> Load.Ready(
                     if (later) {
                         page.value.copy(
@@ -322,7 +336,7 @@ class MainViewModel(
                             direct = current.direct,
                             nextCursor = current.nextCursor,
                         )
-                    }.sorted(s.time, s.savedRides),
+                    }.sorted(s),
                 )
                 else -> {
                     // Mantém a lista que já lá estava e avisa.
@@ -442,16 +456,12 @@ class MainViewModel(
         }
     }
 
-    /**
-     * Primeiro o trajeto guardado, se houver; depois quem chega mais cedo ou, com hora de chegada
-     * marcada, quem sai mais tarde.
-     */
-    private fun PlanPage.sorted(time: TripTime, saved: List<Ride>) = copy(
-        itineraries = if (time.arriveBy) {
-            itineraries.sortedWith(compareByDescending<Itinerary> { it.start }.thenBy { it.transfers })
-        } else {
-            itineraries.sortedWith(compareBy({ it.end }, { it.transfers }))
-        }.let { list -> if (saved.isEmpty()) list else list.sortedByDescending { it.uses(saved) } },
+    /** Primeiro o trajeto guardado, se houver; depois pela ordem que a pessoa escolheu. */
+    private fun PlanPage.sorted(s: UiState) = copy(
+        itineraries = itineraries.sortedWith(
+            compareByDescending<Itinerary> { s.savedRides.isNotEmpty() && it.uses(s.savedRides) }
+                .then(itineraryOrder(s.time, s.options)),
+        ),
     )
 
     private suspend fun <T> attempt(block: suspend () -> T): Load<T> = try {
@@ -476,7 +486,7 @@ class MainViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as TransportesApp
-                MainViewModel(app.api, app.location, app.saved, app.getString(R.string.my_location))
+                MainViewModel(app.api, app.location, app.saved, app.searchOptions, app.getString(R.string.my_location))
             }
         }
     }
