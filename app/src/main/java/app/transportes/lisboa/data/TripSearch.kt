@@ -51,12 +51,21 @@ class TripSearch(private val fetch: suspend (PlanRequest) -> PlanPage) {
     }
 }
 
-/** A ordem da lista: menos minutos a pé, se for isso que a pessoa quer, e depois a melhor hora. */
+/** A ordem da lista: a melhor hora ou, se a pessoa quer andar menos, o menor esforço. */
 fun itineraryOrder(time: TripTime, options: SearchOptions): Comparator<Itinerary> {
     val byTime = if (time.arriveBy) {
         compareByDescending<Itinerary> { it.start }.thenBy { it.transfers }
     } else {
         compareBy({ it.end }, { it.transfers })
     }
-    return if (options.lessWalking) compareBy<Itinerary> { it.walkMinutes }.then(byTime) else byTime
+    return if (options.lessWalking) compareBy<Itinerary> { it.effort(time) }.then(byTime) else byTime
+}
+
+/**
+ * Em minutos: andar 1 minuto custa tanto como viajar 10, e esperar custa metade de viajar. Só com os
+ * minutos a pé, um trajeto de 5 horas ficava à frente de outro de 50 minutos por 1 minuto a menos.
+ */
+private fun Itinerary.effort(time: TripTime): Double {
+    val waiting = if (time.arriveBy) -end.epochSecond / 60.0 else start.epochSecond / 60.0
+    return walkMinutes * 10 + durationMinutes + waiting / 2
 }

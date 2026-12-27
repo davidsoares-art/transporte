@@ -27,12 +27,13 @@ class SearchOptionsTest {
 
     private fun parse(options: SearchOptions, time: TripTime = nine) = parsePlan(body, "Casa", "Fim", time, options)
 
-    private fun walk(minutes: Long, start: Long = 0): Itinerary {
+    /** A pé durante [minutes], mais [wait] minutos parado até chegar. */
+    private fun walk(minutes: Long, start: Long = 0, wait: Long = 0): Itinerary {
         val a = nine.instant!!.plusSeconds(start * 60)
         val stop = LegStop("X", LatLon(38.7, -9.1), null)
         val end = a.plusSeconds(minutes * 60)
         return Itinerary(
-            a, end, 0,
+            a, end.plusSeconds(wait * 60), 0,
             listOf(Leg(null, stop, stop, a, end, "", null, null, null, null, false, false, emptyList(), emptyList(), null, null, null)),
         )
     }
@@ -95,6 +96,15 @@ class SearchOptionsTest {
         val sorted = list.sortedWith(itineraryOrder(nine, SearchOptions(lessWalking = true)))
         assertEquals(listOf(list[2], list[1], list[0]), sorted)
         assertEquals(listOf(list[0], list[2], list[1]), list.sortedWith(itineraryOrder(nine, SearchOptions())))
+    }
+
+    @Test
+    fun `andar menos nao troca um minuto a pe por horas de viagem`() {
+        val order = itineraryOrder(nine, SearchOptions(lessWalking = true))
+        val usual = walk(10, wait = 41)
+        assertTrue(order.compare(usual, walk(9, wait = 310)) < 0)
+        assertTrue(order.compare(usual, walk(9, start = 90, wait = 35)) < 0)
+        assertTrue(order.compare(usual, walk(6, start = 20, wait = 55)) > 0)
     }
 
     @Test

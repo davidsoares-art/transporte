@@ -58,7 +58,7 @@
     </plurals>
     <string name="less_walking">Andar menos a pé</string>
     <string name="less_walking_short">menos a pé</string>
-    <string name="less_walking_help">Mostra primeiro os trajetos com menos minutos a pé, mesmo que demorem mais.</string>
+    <string name="less_walking_help">Dá preferência a trajetos com menos minutos a pé, mesmo que demorem um pouco mais.</string>
 
     <string name="routes">Trajetos</string>
     <string name="no_routes">Não encontrei trajetos para esta hora. Experimenta outra hora ou outros pontos.</string>
