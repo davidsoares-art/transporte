@@ -48,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -79,6 +80,7 @@ private fun BackButton(onBack: () -> Unit) {
 @Composable
 fun LinesScreen(lines: Load<List<LineInfo>>, onOpen: (LineInfo) -> Unit, onRetry: () -> Unit, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
+    val focus = LocalFocusManager.current
     FullScreen(onBack) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             BackButton(onBack)
@@ -106,7 +108,7 @@ fun LinesScreen(lines: Load<List<LineInfo>>, onOpen: (LineInfo) -> Unit, onRetry
             is Load.Ready -> {
                 val found = remember(lines, query) { lines.value.search(query) }
                 if (found.isEmpty()) Hint(stringResource(R.string.no_lines))
-                LazyColumn { items(found) { LineRow(it) { onOpen(it) } } }
+                LazyColumn { items(found) { LineRow(it) { focus.clearFocus(); onOpen(it) } } }
             }
         }
     }

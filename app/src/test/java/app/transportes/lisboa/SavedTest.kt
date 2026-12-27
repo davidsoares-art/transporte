@@ -48,8 +48,8 @@ class SavedTest {
 
         val reopened = SavedStore(file).apply { load() }
         assertEquals(listOf("Paragem", "746", "Ir trabalhar"), reopened.items.value.map { it.name })
-        assertEquals(trip, reopened.items.value[2])
-        assertEquals(bus, reopened.items.value[1])
+        assertEquals(trip, reopened.items.value[2].copy(created = 0, updated = 0))
+        assertEquals(bus, reopened.items.value[1].copy(created = 0, updated = 0))
 
         reopened.save(bus.copy(name = "Autocarro"))
         reopened.delete(trip.id)

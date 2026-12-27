@@ -25,6 +25,10 @@ data class LineId(
 }
 
 private const val CP_FEED = "pt-Comboios-de-Portugal(CP)"
+private const val CP_URBAN = "U"
+
+private val MODE_ORDER =
+    listOf(TransitMode.SUBWAY, TransitMode.TRAM, TransitMode.FERRY, TransitMode.RAIL, TransitMode.BUS)
 
 /** Um dos percursos de uma linha, normalmente um por sentido. */
 data class LinePath(val stops: List<PathStop>) {
@@ -57,7 +61,11 @@ private fun String.plain(): String =
 /** Primeiro o nome certo, depois os que começam assim, depois os que têm todas as palavras. */
 fun List<LineInfo>.search(text: String): List<LineInfo> {
     val query = text.trim().plain()
-    if (query.isEmpty()) return filter { it.id.mode != TransitMode.BUS }
+    if (query.isEmpty()) {
+        // Só as mais usadas: metro, elétrico rápido, barco, Fertagus e os urbanos da CP.
+        return filter { it.id.mode != TransitMode.BUS && (it.id.feed != CP_FEED || it.id.name == CP_URBAN) }
+            .sortedBy { MODE_ORDER.indexOf(it.id.mode) }
+    }
     val words = query.split(Regex("\\s+"))
     fun rank(line: LineInfo): Int? = when {
         line.searchName == query -> 0
