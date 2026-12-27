@@ -22,6 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material3.AlertDialog
@@ -49,13 +52,17 @@ import androidx.compose.ui.unit.dp
 import app.transportes.lisboa.R
 import app.transportes.lisboa.data.SavedItem
 import app.transportes.lisboa.data.SavedTarget
+import app.transportes.lisboa.data.SyncState
 import app.transportes.lisboa.data.allTags
+import app.transportes.lisboa.data.operatorName
 import app.transportes.lisboa.data.plusTag
 import app.transportes.lisboa.data.withTags
 
 @Composable
 fun SavedScreen(
     items: List<SavedItem>,
+    sync: SyncState,
+    onSync: () -> Unit,
     onOpen: (SavedItem) -> Unit,
     onEdit: (SavedItem) -> Unit,
     onBack: () -> Unit,
@@ -72,7 +79,18 @@ fun SavedScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                 }
-                Text(stringResource(R.string.saved), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.saved), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                IconButton(onClick = onSync) {
+                    Icon(
+                        when {
+                            sync.error != null -> Icons.Filled.CloudOff
+                            sync.file != null -> Icons.Filled.CloudDone
+                            else -> Icons.Filled.CloudQueue
+                        },
+                        stringResource(R.string.sync),
+                        tint = if (sync.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
             if (tags.isNotEmpty()) {
                 Row(
@@ -114,6 +132,7 @@ private fun SavedRow(item: SavedItem, onOpen: () -> Unit, onEdit: () -> Unit) {
         when (target) {
             is SavedTarget.Trip -> Icon(Icons.Filled.Route, null, tint = MaterialTheme.colorScheme.primary)
             is SavedTarget.Line -> Icon(target.ref.mode.icon, null, tint = target.ref.mode.color)
+            is SavedTarget.Route -> Icon(target.line.mode.icon, null, tint = target.line.mode.color)
             is SavedTarget.StopPoint -> Icon(target.stop.mainMode.icon, null, tint = target.stop.mainMode.color)
         }
         Column(Modifier.weight(1f).padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -125,6 +144,7 @@ private fun SavedRow(item: SavedItem, onOpen: () -> Unit, onEdit: () -> Unit) {
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) { target.rides.forEach { LineBadge(it.line, it.mode, it.color) } }
             }
+            if (target is SavedTarget.Route) LineBadge(target.line.name, target.line.mode, target.line.color)
             if (item.tags.isNotEmpty()) {
                 Text(
                     item.tags.joinToString("  ") { "#$it" },
@@ -145,6 +165,7 @@ private fun SavedTarget.description(name: String): String? = when (this) {
         val stop = stringResource(R.string.departures_from, ref.stop.name)
         if (name == defaultName()) stop else "${defaultName()} · $stop"
     }
+    is SavedTarget.Route -> operatorName(line.feed)
     is SavedTarget.StopPoint ->
         stop.code?.let { stringResource(R.string.stop_code, it) } ?: stringResource(stop.mainMode.label)
 }
@@ -153,6 +174,7 @@ private fun SavedTarget.description(name: String): String? = when (this) {
 private fun SavedTarget.defaultName(): String = when (this) {
     is SavedTarget.Trip -> stringResource(R.string.trip_between, from.name, to.name)
     is SavedTarget.Line -> stringResource(R.string.line_towards, ref.line, ref.headsign)
+    is SavedTarget.Route -> if (line.long.isEmpty()) stringResource(R.string.line_name, line.name) else "${line.name}: ${line.long}"
     is SavedTarget.StopPoint -> stop.name
 }
 
@@ -191,6 +213,7 @@ fun SaveDialog(
                         when (draft.target) {
                             is SavedTarget.Trip -> R.string.save_trip
                             is SavedTarget.Line -> R.string.save_line
+                            is SavedTarget.Route -> R.string.save_route
                             is SavedTarget.StopPoint -> R.string.save_stop
                         }
                     },

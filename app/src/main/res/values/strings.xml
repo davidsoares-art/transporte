@@ -96,6 +96,35 @@
     <string name="saved_trip_here">O teu trajeto guardado</string>
     <string name="saved_trip_missing">O trajeto que guardaste não aparece a esta hora. Estes são os melhores agora.</string>
 
+    <string name="lines">Linhas e carreiras</string>
+    <string name="lines_hint">758, Azul, Sintra…</string>
+    <string name="no_lines">Nenhuma linha com esse nome.</string>
+    <string name="line_name">Linha %1$s</string>
+    <string name="line_gone">Essa linha já não está na lista de linhas da app.</string>
+    <string name="save_route">Guardar linha</string>
+    <string name="pick_stop">Toca numa paragem para ver as partidas e o horário.</string>
+    <string name="no_line_week">Sem partidas desta linha aqui nos próximos 7 dias.</string>
+    <string name="full_timetable">Horário completo</string>
+    <string name="until">só até %1$s</string>
+    <string name="no_departures_day">Sem partidas conhecidas para este dia.</string>
+    <string name="timetable_expired">O horário guardado já passou do prazo. Abre-o com internet para o atualizar.</string>
+    <string name="timetable_note">Horário previsto, obtido em %1$s. Pode mudar sem aviso.</string>
+    <string name="offline_timetable">Sem ligação. Partidas previstas no horário de %1$s.</string>
+
+    <string name="sync">Sincronizar guardados</string>
+    <string name="sync_explain">Usa um ficheiro na tua nuvem, por exemplo no Google Drive. No primeiro telemóvel, cria o ficheiro. Nos outros, abre esse mesmo ficheiro. Quem tiver acesso ao ficheiro vê o que guardaste.</string>
+    <string name="sync_create">Criar ficheiro</string>
+    <string name="sync_open">Abrir ficheiro existente</string>
+    <string name="sync_linked">Ligado a %1$s. Sincroniza ao abrir a app e quando mudas alguma coisa.</string>
+    <string name="sync_running">A sincronizar…</string>
+    <string name="sync_never">Ainda não sincronizou.</string>
+    <string name="sync_last">Última vez: %1$s</string>
+    <string name="sync_now">Sincronizar agora</string>
+    <string name="sync_unlink">Deixar de sincronizar</string>
+    <string name="sync_unreadable">Esse ficheiro não é de guardados desta app ou está estragado. Não lhe mexi.</string>
+    <string name="sync_no_access">Sem acesso ao ficheiro. Escolhe-o outra vez.</string>
+    <string name="sync_failed">Não consegui sincronizar. Verifica a internet; os guardados continuam no telemóvel.</string>
+
     <string name="about">Sobre os dados</string>
     <string name="about_text">Horários e trajetos: Transitous, com dados abertos da Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa.\n\nMapa: OpenFreeMap, OpenMapTiles e colaboradores do OpenStreetMap.\n\nEsta app não é oficial. Confirma as viagens importantes junto do operador.</string>
     <string name="sources_link">Dados: Transitous</string>

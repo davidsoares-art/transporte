@@ -1,5 +1,6 @@
 package app.transportes.lisboa.ui
 
+import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -14,25 +15,38 @@ import app.transportes.lisboa.data.Departure
 import app.transportes.lisboa.data.Itinerary
 import app.transportes.lisboa.data.LISBON
 import app.transportes.lisboa.data.LatLon
+import app.transportes.lisboa.data.LineCatalog
+import app.transportes.lisboa.data.LineInfo
 import app.transportes.lisboa.data.LineRef
 import app.transportes.lisboa.data.LocationProvider
+import app.transportes.lisboa.data.PathStop
 import app.transportes.lisboa.data.Place
 import app.transportes.lisboa.data.PlanPage
 import app.transportes.lisboa.data.Ride
 import app.transportes.lisboa.data.SavedItem
 import app.transportes.lisboa.data.SavedStore
+import app.transportes.lisboa.data.SavedSync
 import app.transportes.lisboa.data.SavedTarget
 import app.transportes.lisboa.data.Stop
+import app.transportes.lisboa.data.Timetable
+import app.transportes.lisboa.data.TimetableStore
 import app.transportes.lisboa.data.TransitousApi
 import app.transportes.lisboa.data.TripTime
+import app.transportes.lisboa.data.serviceDay
+import app.transportes.lisboa.data.startOfService
+import app.transportes.lisboa.data.timetableOf
+import app.transportes.lisboa.data.towards
 import app.transportes.lisboa.data.uses
 import java.io.IOException
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -57,8 +71,22 @@ sealed interface Panel {
         val departures: Load<List<Departure>>,
         val trip: Itinerary?,
         val back: Panel,
+        /** A página da linha de onde se veio, para lá voltar ao fechar. */
+        val from: LineView? = null,
+        /** Quando se guardou o horário de onde vêm as partidas; nulo se vieram agora da internet. */
+        val offline: Instant? = null,
     ) : Panel
 }
+
+/** A página de uma linha. [loading] é a paragem em que se acabou de tocar. */
+data class LineView(
+    val line: LineInfo,
+    val path: Int = 0,
+    val loading: String? = null,
+    @param:StringRes val error: Int? = null,
+)
+
+data class TimetableView(val ref: LineRef, val timetable: Load<Timetable>)
 
 /** Janela de guardar aberta; com [existing], está a editar algo já guardado. */
 data class SaveDraft(val target: SavedTarget, val existing: SavedItem?)
@@ -78,6 +106,9 @@ data class UiState(
     val savedRides: List<Ride> = emptyList(),
     val showSaved: Boolean = false,
     val draft: SaveDraft? = null,
+    val showLines: Boolean = false,
+    val line: LineView? = null,
+    val timetable: TimetableView? = null,
     val focus: Focus? = null,
     val me: LatLon? = null,
     val locating: Boolean = false,
@@ -90,6 +121,9 @@ class MainViewModel(
     private val api: TransitousApi,
     private val location: LocationProvider,
     private val store: SavedStore,
+    private val sync: SavedSync,
+    private val catalog: LineCatalog,
+    private val timetables: TimetableStore,
     private val myLocationName: String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(UiState())
@@ -102,10 +136,6 @@ class MainViewModel(
     val stops: StateFlow<List<Stop>> = _stops.asStateFlow()
 
     val saved: StateFlow<List<SavedItem>> = store.items
-
-    init {
-        viewModelScope.launch { attempt { store.load() } }
-    }
 
     /** Guardada aqui para o mapa voltar ao mesmo sítio depois de rodar o ecrã. */
     var camera = Camera(LISBON, 11.5)
@@ -164,13 +194,13 @@ class MainViewModel(
         }
     }
 
-    fun openLine(ref: LineRef, tripId: String? = null) {
+    fun openLine(ref: LineRef, tripId: String? = null, from: LineView? = null) {
         val back = when (val panel = _state.value.panel) {
             is Panel.StopInfo, is Panel.Detail -> panel
             else -> Panel.None
         }
         planJob?.cancel()
-        loadLine(Panel.Line(ref, Load.Loading, null, back), tripId)
+        loadLine(Panel.Line(ref, Load.Loading, null, back, from), tripId)
     }
 
     fun refreshLine() {
@@ -187,10 +217,122 @@ class MainViewModel(
         _state.update { it.copy(panel = panel) }
         departuresJob = viewModelScope.launch {
             val departures = attempt { api.departures(panel.ref) }
-            change { it.copy(departures = departures) }
+            val stored = if (departures is Load.Failed) storedTimetable(panel.ref) else null
+            change {
+                if (stored == null) {
+                    it.copy(departures = departures, offline = null)
+                } else {
+                    it.copy(departures = Load.Ready(stored.upcoming(panel.ref)), offline = Instant.ofEpochSecond(stored.fetched))
+                }
+            }
             val next = (departures as? Load.Ready)?.value?.firstOrNull { !it.cancelled }?.tripId
             // Sem percurso, as partidas continuam a servir; não vale a pena mostrar um erro.
             (tripId ?: next)?.let { id -> attempt { api.trip(id) }.onReady { trip -> change { it.copy(trip = trip) } } }
+        }
+    }
+
+    // Linhas e horários
+
+    private val _lines = MutableStateFlow<Load<List<LineInfo>>>(Load.Loading)
+    val lines: StateFlow<Load<List<LineInfo>>> = _lines.asStateFlow()
+
+    private var lineJob: Job? = null
+    private var timetableJob: Job? = null
+
+    /** Horários já pedidos desde que a app abriu, guardados ou não. */
+    private val recentTimetables = mutableMapOf<String, Timetable>()
+
+    fun showLines() {
+        _state.update { it.copy(showLines = true) }
+        loadLines()
+    }
+
+    fun hideLines() = _state.update { it.copy(showLines = false) }
+
+    fun loadLines() {
+        if (_lines.value is Load.Ready) return
+        viewModelScope.launch { _lines.value = attempt { catalog.all() } }
+    }
+
+    fun openLineInfo(line: LineInfo) = _state.update { it.copy(line = LineView(line)) }
+
+    fun choosePath(path: Int) = _state.update { it.copy(line = it.line?.copy(path = path, error = null)) }
+
+    fun closeLineInfo() {
+        lineJob?.cancel()
+        _state.update { it.copy(line = null) }
+    }
+
+    /** Mostra as partidas da linha aberta em [stop]. O horário da semana diz qual é o sentido. */
+    fun chooseLineStop(stop: PathStop) {
+        val view = _state.value.line ?: return
+        val line = view.line.id
+        lineJob?.cancel()
+        _state.update { it.copy(line = view.copy(loading = stop.id, error = null)) }
+        lineJob = viewModelScope.launch {
+            val today = serviceDay(Instant.now())
+            val place = Stop(stop.id, stop.name, stop.position, null, setOf(line.mode))
+            val week = attempt { api.schedule(place, line.mode, startOfService(today)) }
+            val departures = (week as? Load.Ready)?.value.orEmpty().filter { it.feed == line.feed && it.line == line.name }
+            val ref = departures.towards(view.line.paths[view.path], stop)
+            if (ref == null) {
+                val error = (week as? Load.Failed)?.message ?: R.string.no_line_week
+                _state.update { it.copy(line = view.copy(error = error)) }
+                return@launch
+            }
+            recentTimetables[ref.key] = timetableOf(ref, departures, today)
+            _state.update { it.copy(line = null, showLines = false, panel = Panel.None) }
+            openLine(ref, from = view)
+        }
+    }
+
+    fun openTimetable(ref: LineRef) {
+        timetableJob?.cancel()
+        _state.update { it.copy(timetable = TimetableView(ref, Load.Loading)) }
+        timetableJob = viewModelScope.launch {
+            val stored = storedTimetable(ref)
+            val result = if (stored == null || stored.olderThan(Duration.ofHours(12))) {
+                val fetched = attempt { fetchTimetable(ref) }
+                if (fetched is Load.Failed && stored != null) Load.Ready(stored) else fetched
+            } else {
+                Load.Ready(stored)
+            }
+            _state.update { it.copy(timetable = TimetableView(ref, result)) }
+        }
+    }
+
+    fun closeTimetable() {
+        timetableJob?.cancel()
+        _state.update { it.copy(timetable = null) }
+    }
+
+    private val LineRef.key: String get() = SavedTarget.Line(this).key
+
+    private suspend fun storedTimetable(ref: LineRef): Timetable? = recentTimetables[ref.key] ?: timetables.get(ref.key)
+
+    private suspend fun fetchTimetable(ref: LineRef): Timetable {
+        val today = serviceDay(Instant.now())
+        val timetable = timetableOf(ref, api.schedule(ref.stop, ref.mode, startOfService(today)), today)
+        recentTimetables[ref.key] = timetable
+        if (saved.value.any { it.target.key == ref.key }) timetables.put(ref.key, timetable)
+        return timetable
+    }
+
+    /** Tem no telemóvel o horário de cada carreira guardada, para se poder ver sem internet. */
+    private suspend fun keepTimetables(items: List<SavedItem>) {
+        val refs = items.mapNotNull { (it.target as? SavedTarget.Line)?.ref }
+        attempt { timetables.keepOnly(refs.map { it.key }) }
+        for (ref in refs) {
+            // Sem internet não se avisa: tenta-se de novo da próxima vez que a app abrir.
+            attempt {
+                val recent = recentTimetables[ref.key]
+                val stored = timetables.get(ref.key)
+                when {
+                    stored != null && !stored.olderThan(Duration.ofDays(1)) -> Unit
+                    recent != null -> timetables.put(ref.key, recent)
+                    else -> fetchTimetable(ref)
+                }
+            }
         }
     }
 
@@ -351,18 +493,27 @@ class MainViewModel(
             _state.update { it.copy(panel = panel.back) }
             return
         }
+        val from = (panel as? Panel.Line)?.from
         planJob?.cancel()
         departuresJob?.cancel()
         _state.update {
             if (panel is Panel.Results) {
                 it.copy(panel = Panel.None, from = null, to = null, time = TripTime.Now, savedRides = emptyList())
             } else {
-                it.copy(panel = Panel.None)
+                it.copy(panel = Panel.None, line = from)
             }
         }
     }
 
     // Guardados
+
+    val syncState = sync.state
+
+    fun linkSync(uri: Uri) = sync.link(uri)
+
+    fun unlinkSync() = sync.unlink()
+
+    fun syncNow() = sync.syncSoon(0)
 
     fun showSaved(show: Boolean) = _state.update { it.copy(showSaved = show) }
 
@@ -386,7 +537,11 @@ class MainViewModel(
 
     private fun store(change: suspend SavedStore.() -> Unit) {
         viewModelScope.launch {
-            if (attempt { store.change() } is Load.Failed) _state.update { it.copy(message = R.string.error_save) }
+            if (attempt { store.change() } is Load.Failed) {
+                _state.update { it.copy(message = R.string.error_save) }
+            } else {
+                sync.syncSoon()
+            }
         }
     }
 
@@ -396,6 +551,13 @@ class MainViewModel(
             is SavedTarget.Line -> {
                 _state.update { it.copy(showSaved = false, panel = Panel.None) }
                 openLine(target.ref)
+            }
+            is SavedTarget.Route -> viewModelScope.launch {
+                val line = (attempt { catalog.all() } as? Load.Ready)?.value?.find { it.id.key == target.line.key }
+                _state.update {
+                    if (line == null) it.copy(message = R.string.line_gone, showSaved = false)
+                    else it.copy(showSaved = false, line = LineView(line))
+                }
             }
             is SavedTarget.StopPoint -> {
                 _state.update { it.copy(showSaved = false, focus = Focus(target.stop.position, abovePanel = true)) }
@@ -468,6 +630,14 @@ class MainViewModel(
         if (this is Load.Ready) action(value)
     }
 
+    // No fim, para tudo o que usa já estar criado.
+    init {
+        viewModelScope.launch {
+            // Só depois de carregar: a lista ainda vazia faria apagar os horários todos.
+            if (attempt { store.load() } is Load.Ready) store.items.collectLatest { keepTimetables(it) }
+        }
+    }
+
     companion object {
         /** Abaixo disto só se mostram estações; as paragens de autocarro seriam uma mancha. */
         const val STOPS_MIN_ZOOM = 13.5
@@ -476,7 +646,7 @@ class MainViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as TransportesApp
-                MainViewModel(app.api, app.location, app.saved, app.getString(R.string.my_location))
+                MainViewModel(app.api, app.location, app.saved, app.sync, app.lines, app.timetables, app.getString(R.string.my_location))
             }
         }
     }

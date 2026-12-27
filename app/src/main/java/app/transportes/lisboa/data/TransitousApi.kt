@@ -72,6 +72,24 @@ class TransitousApi(
     suspend fun departures(line: LineRef): List<Departure> =
         departures(line.stop, count = 150).filter(line::matches)
 
+    /** Tudo o que está previsto numa paragem durante uma semana, para um só modo. */
+    suspend fun schedule(stop: Stop, mode: TransitMode, from: Instant): List<Departure> {
+        val params = mutableListOf(
+            "stopId" to stop.id,
+            "n" to "1",
+            "window" to (Timetable.DAYS * 86_400).toString(),
+            "time" to from.toString(),
+            "realtimeMode" to "OFF",
+            "withAlerts" to "false",
+        )
+        if (mode == TransitMode.BUS) {
+            params += listOf("radius" to "5", "exactRadius" to "true", "mode" to "BUS")
+        } else {
+            params += "mode" to STATION_MODES
+        }
+        return get("v6/stoptimes", ::parseDepartures, *params.toTypedArray()).filter { it.mode == mode }
+    }
+
     /** O percurso completo de uma viagem, do primeiro ao último ponto. */
     suspend fun trip(tripId: String): Itinerary = get("v6/trip", ::parseTrip, "tripId" to tripId)
 

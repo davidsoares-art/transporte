@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
@@ -87,6 +88,8 @@ fun MainScreen(viewModel: MainViewModel) {
     val stops by viewModel.stops.collectAsStateWithLifecycle()
 
     val saved by viewModel.saved.collectAsStateWithLifecycle()
+    val lines by viewModel.lines.collectAsStateWithLifecycle()
+    val sync by viewModel.syncState.collectAsStateWithLifecycle()
 
     var pendingField by rememberSaveable { mutableStateOf<Field?>(null) }
     var pendingSaved by rememberSaveable { mutableStateOf<String?>(null) }
@@ -132,6 +135,7 @@ fun MainScreen(viewModel: MainViewModel) {
     BackHandler(enabled = state.panel != Panel.None) { viewModel.closePanel() }
 
     var showTime by rememberSaveable { mutableStateOf(false) }
+    var showSync by rememberSaveable { mutableStateOf(false) }
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var mapFailed by remember { mutableStateOf(false) }
     var mapReload by remember { mutableIntStateOf(0) }
@@ -212,8 +216,11 @@ fun MainScreen(viewModel: MainViewModel) {
                     }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // Com um painel aberto não há altura para os dois botões.
+                    // Com um painel aberto não há altura para os três botões.
                     if (state.panel == Panel.None) {
+                        FloatingActionButton(onClick = viewModel::showLines) {
+                            Icon(Icons.Filled.Timeline, stringResource(R.string.lines))
+                        }
                         FloatingActionButton(onClick = { viewModel.showSaved(true) }) {
                             Icon(Icons.Filled.Bookmarks, stringResource(R.string.saved))
                         }
@@ -258,9 +265,32 @@ fun MainScreen(viewModel: MainViewModel) {
             )
         }
 
+        if (state.showLines) {
+            LinesScreen(
+                lines = lines,
+                onOpen = viewModel::openLineInfo,
+                onRetry = viewModel::loadLines,
+                onBack = viewModel::hideLines,
+            )
+        }
+        state.line?.let { view ->
+            val target = SavedTarget.Route(view.line.id)
+            LineScreen(
+                view = view,
+                save = SaveButton(saved.any { it.target.key == target.key }) { viewModel.startSaving(target) },
+                onPath = viewModel::choosePath,
+                onStop = viewModel::chooseLineStop,
+                onBack = viewModel::closeLineInfo,
+            )
+        }
+        state.timetable?.let { view ->
+            TimetableScreen(view, onRetry = { viewModel.openTimetable(view.ref) }, onBack = viewModel::closeTimetable)
+        }
         if (state.showSaved) {
             SavedScreen(
                 items = saved,
+                sync = sync,
+                onSync = { showSync = true },
                 onOpen = openSaved,
                 onEdit = { viewModel.startSaving(it.target) },
                 onBack = { viewModel.showSaved(false) },
@@ -275,6 +305,15 @@ fun MainScreen(viewModel: MainViewModel) {
             onSave = viewModel::save,
             onDelete = viewModel::delete,
             onDismiss = viewModel::stopSaving,
+        )
+    }
+    if (showSync) {
+        SyncDialog(
+            state = sync,
+            onLink = viewModel::linkSync,
+            onSync = viewModel::syncNow,
+            onUnlink = viewModel::unlinkSync,
+            onDismiss = { showSync = false },
         )
     }
     if (showTime) {
@@ -431,6 +470,7 @@ private fun PanelContent(state: UiState, saved: List<SavedItem>, viewModel: Main
             is Panel.Line -> LinePanel(
                 panel,
                 save = saveButton(SavedTarget.Line(panel.ref)),
+                onTimetable = { viewModel.openTimetable(panel.ref) },
                 onRetry = viewModel::refreshLine,
                 onBack = if (panel.back == Panel.None) null else viewModel::closePanel,
                 onClose = if (panel.back == Panel.None) viewModel::closePanel else null,

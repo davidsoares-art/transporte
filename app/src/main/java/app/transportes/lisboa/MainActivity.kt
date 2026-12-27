@@ -25,4 +25,9 @@ class MainActivity : ComponentActivity() {
             TransportesTheme { MainScreen(viewModel) }
         }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as TransportesApp).sync.syncIfStale()
+    }
 }

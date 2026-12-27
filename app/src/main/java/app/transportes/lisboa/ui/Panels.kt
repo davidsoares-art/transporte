@@ -181,7 +181,14 @@ private fun rememberNow() = produceState(Instant.now()) {
 
 /** Uma carreira numa paragem: as próximas partidas e, por baixo, o percurso. */
 @Composable
-fun LinePanel(panel: Panel.Line, save: SaveButton, onRetry: () -> Unit, onBack: (() -> Unit)?, onClose: (() -> Unit)?) {
+fun LinePanel(
+    panel: Panel.Line,
+    save: SaveButton,
+    onTimetable: () -> Unit,
+    onRetry: () -> Unit,
+    onBack: (() -> Unit)?,
+    onClose: (() -> Unit)?,
+) {
     val ref = panel.ref
     val now by rememberNow()
     Column {
@@ -195,6 +202,19 @@ fun LinePanel(panel: Panel.Line, save: SaveButton, onRetry: () -> Unit, onBack: 
             onClose = onClose,
         )
         LazyColumn {
+            item {
+                OutlinedButton(onClick = onTimetable, Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
+                    Text(stringResource(R.string.full_timetable))
+                }
+            }
+            panel.offline?.let {
+                item {
+                    Muted(
+                        stringResource(R.string.offline_timetable, it.atZone(LISBON_ZONE).toLocalDate().short()),
+                        Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+                    )
+                }
+            }
             when (val departures = panel.departures) {
                 Load.Loading -> item { LoadingBox() }
                 is Load.Failed -> item { FailedBox(departures.message, onRetry) }
@@ -487,9 +507,10 @@ private fun LegRow(leg: Leg, onLine: (Leg) -> Unit) {
 }
 
 @Composable
-fun Muted(text: String) {
+fun Muted(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
+        modifier,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

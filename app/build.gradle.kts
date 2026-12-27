@@ -19,8 +19,8 @@ android {
         applicationId = "app.transportes.lisboa"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 4
+        versionName = "0.4.0"
         buildConfigField("String", "TRANSITOUS_CONTACT", "\"$transitousContact\"")
     }
 
