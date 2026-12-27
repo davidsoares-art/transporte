@@ -26,11 +26,7 @@ Precisa de JDK 17 ou mais recente e do Android SDK 37.1.
 
 ## Antes de publicar
 
-As [regras do Transitous](https://transitous.org/api/) exigem código aberto, uso não comercial, atribuição visível e um contacto em cada pedido. Define o contacto em `gradle.properties`:
-
-```
-transitousContact=https://github.com/<conta>/<repositório>
-```
+As [regras do Transitous](https://transitous.org/api/) exigem código aberto, uso não comercial, atribuição visível e um contacto em cada pedido. O contacto está em `gradle.properties` (`transitousContact`); quem fizer uma versão própria deve trocá-lo pelo seu.
 
 Acima de cerca de 720 pesquisas de trajeto por dia, é preciso combinar com a equipa do Transitous.
 
