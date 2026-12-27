@@ -46,8 +46,24 @@
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
 
+    <string name="options">Opções</string>
+    <string name="options_title">Opções do trajeto</string>
+    <string name="operators">Operadores</string>
+    <string name="operators_help">Escolhe um ou mais para usar só esses.</string>
+    <string name="all_operators">Todos</string>
+    <plurals name="operator_count">
+        <item quantity="one">%1$d operador</item>
+        <item quantity="many">%1$d operadores</item>
+        <item quantity="other">%1$d operadores</item>
+    </plurals>
+    <string name="less_walking">Andar menos a pé</string>
+    <string name="less_walking_short">menos a pé</string>
+    <string name="less_walking_help">Dá preferência a trajetos com menos minutos a pé, mesmo que demorem um pouco mais.</string>
+
     <string name="routes">Trajetos</string>
     <string name="no_routes">Não encontrei trajetos para esta hora. Experimenta outra hora ou outros pontos.</string>
+    <string name="no_routes_operators">Não encontrei trajetos a esta hora só com os operadores que escolheste.</string>
+    <string name="search_all_operators">Procurar com todos</string>
     <string name="earlier">Mais cedo</string>
     <string name="later">Mais tarde</string>
     <string name="direct_walk">Só a pé</string>
@@ -95,6 +111,7 @@
     <string name="no_line_departures">Sem partidas desta carreira nas próximas horas.</string>
     <string name="saved_trip_here">O teu trajeto guardado</string>
     <string name="saved_trip_missing">O trajeto que guardaste não aparece a esta hora. Estes são os melhores agora.</string>
+    <string name="saved_trip_missing_operators">O trajeto que guardaste não aparece a esta hora com os operadores que escolheste. Estes são os melhores agora.</string>
 
     <string name="lines">Linhas e carreiras</string>
     <string name="lines_hint">758, Azul, Sintra…</string>

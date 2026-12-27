@@ -43,16 +43,7 @@ data class LineInfo(val id: LineId, val paths: List<LinePath>) {
         (listOf(id.name, id.long, operatorName(id.feed)) + paths.map { it.destination }).joinToString(" ").plain()
 }
 
-fun operatorName(feed: String): String = when (feed) {
-    "pt-Carris" -> "Carris"
-    "pt-Carris-Metropolitana" -> "Carris Metropolitana"
-    "pt-Metro-Lisboa" -> "Metropolitano de Lisboa"
-    CP_FEED -> "CP"
-    "pt-Fergatus", "pt-Fertagus" -> "Fertagus"
-    "pt-Metro-Transportes-do-Sul" -> "Metro Transportes do Sul"
-    "pt-Transtejo-Soflusa" -> "Transtejo Soflusa"
-    else -> feed
-}
+fun operatorName(feed: String): String = Operator.entries.find { feed in it.feeds }?.label ?: feed
 
 /** Sem acentos nem maiúsculas, para a pesquisa. */
 private fun String.plain(): String =

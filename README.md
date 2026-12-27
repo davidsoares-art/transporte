@@ -2,20 +2,24 @@
 
 App Android para andar de transportes públicos em Lisboa e na margem sul do Tejo. Não é oficial, é de código aberto e não comercial.
 
-**Estado:** protótipo 0.2.
+**Estado:** protótipo 0.4.
 
 ## O que faz
 
 - Mapa com estações de metro, comboio, metro de superfície e barco. As paragens de autocarro aparecem ao aproximar.
 - Próximas partidas ao tocar numa paragem, com tempo real quando existe.
 - Pesquisa de A para B por paragem, morada, ponto no mapa ou localização atual, com hora de partida ou de chegada.
+- Escolher só certos operadores, por exemplo Carris Metropolitana e Fertagus.
+- Preferir trajetos com menos caminhada.
 - Detalhe do trajeto e desenho no mapa.
 - Carreiras: partidas numa paragem e percurso no mapa.
-- Guardar trajetos, carreiras e paragens com tags, e filtrar por tag. Fica tudo num ficheiro no telemóvel, sem conta.
+- Procurar qualquer linha ou carreira pelo nome, com as paragens de cada sentido e o horário completo de 7 dias em cada paragem.
+- Guardar trajetos, linhas, carreiras e paragens com tags, e filtrar por tag. Fica tudo num ficheiro no telemóvel, sem conta. O horário das carreiras guardadas vê-se também sem internet.
+- Sincronizar os guardados entre telemóveis através de um ficheiro na nuvem de cada pessoa, por exemplo no Google Drive.
 
 Operadores: Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa. A lista está em `data/Region.kt`; trajetos que usem outros operadores são retirados.
 
-Ainda não faz: funcionar sem internet.
+Ainda não faz: mapa e pesquisa de trajetos sem internet.
 
 ## Compilar
 
@@ -24,6 +28,12 @@ Precisa de JDK 17 ou mais recente e do Android SDK 37.1.
 ```
 ./gradlew :app:testDebugUnitTest
 ./gradlew :app:assembleRelease
+```
+
+A lista de linhas em `app/src/main/assets/linhas.json` vem do Transitous. Para a atualizar, quando os operadores mudarem a rede:
+
+```
+python3 ferramentas/gerar_linhas.py
 ```
 
 ## Antes de publicar
