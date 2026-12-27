@@ -2,12 +2,12 @@
 
 App Android para andar de transportes públicos em Lisboa e na margem sul do Tejo. Não é oficial, é de código aberto e não comercial.
 
-**Estado:** protótipo 0.4.
+**Estado:** protótipo 0.5.
 
 ## O que faz
 
 - Mapa com estações de metro, comboio, metro de superfície e barco. As paragens de autocarro aparecem ao aproximar.
-- Próximas partidas ao tocar numa paragem, com tempo real quando existe.
+- Próximas partidas ao tocar numa paragem no mapa ou ao procurá-la pelo nome, número ou proximidade, com tempo real quando existe.
 - Pesquisa de A para B por paragem, morada, ponto no mapa ou localização atual, com hora de partida ou de chegada.
 - Escolher só certos operadores, por exemplo Carris Metropolitana e Fertagus.
 - Preferir trajetos com menos caminhada.

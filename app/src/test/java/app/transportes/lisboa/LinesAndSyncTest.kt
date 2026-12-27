@@ -1,12 +1,14 @@
 package app.transportes.lisboa
 
 import app.transportes.lisboa.data.LatLon
+import app.transportes.lisboa.data.Operator
 import app.transportes.lisboa.data.SavedContents
 import app.transportes.lisboa.data.SavedItem
 import app.transportes.lisboa.data.SavedStore
 import app.transportes.lisboa.data.SavedTarget
 import app.transportes.lisboa.data.Stop
 import app.transportes.lisboa.data.TransitMode
+import app.transportes.lisboa.data.findStops
 import app.transportes.lisboa.data.merge
 import app.transportes.lisboa.data.parseDepartures
 import app.transportes.lisboa.data.parseLines
@@ -14,6 +16,7 @@ import app.transportes.lisboa.data.parseSaved
 import app.transportes.lisboa.data.search
 import app.transportes.lisboa.data.serviceDay
 import app.transportes.lisboa.data.startOfService
+import app.transportes.lisboa.data.stopsOf
 import app.transportes.lisboa.data.timetableOf
 import app.transportes.lisboa.data.toJson
 import app.transportes.lisboa.data.towards
@@ -45,6 +48,23 @@ class LinesAndSyncTest {
         assertTrue(lines.search("").none { it.id.mode == TransitMode.BUS })
         assertTrue(lines.search("zzzz").isEmpty())
         assertEquals("sem linhas repetidas", lines.size, lines.map { it.id.key }.toSet().size)
+    }
+
+    @Test
+    fun `carreiras e paragens da Carris`() {
+        val carris = lines.search("", Operator.CARRIS)
+        assertTrue(carris.size > 90 && carris.all { it.id.feed == "pt-Carris" })
+        assertEquals(listOf("758"), lines.search("758", Operator.CARRIS).map { it.id.name })
+        val stops = stopsOf(lines)
+        val marques = LatLon(38.7259, -9.1492)
+        val stop = stops.findStops("1203", Operator.CARRIS, marques).first()
+        assertEquals("pt-Carris_1203", stop.stop.id)
+        assertTrue("746" in stop.lines)
+        val near = stops.findStops("", Operator.CARRIS, marques)
+        assertEquals("pt-Carris_1203", near.first().stop.id)
+        assertTrue(near.all { Operator.CARRIS in it.operators })
+        assertTrue(stops.findStops("marques pombal", null, marques).size > 3)
+        assertEquals(stops.size, stops.map { it.stop.id }.toSet().size)
     }
 
     @Test

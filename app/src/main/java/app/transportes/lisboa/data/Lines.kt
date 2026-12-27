@@ -1,6 +1,8 @@
 package app.transportes.lisboa.data
 
 import java.text.Normalizer
+import kotlin.math.cos
+import kotlin.math.hypot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -46,12 +48,17 @@ data class LineInfo(val id: LineId, val paths: List<LinePath>) {
 fun operatorName(feed: String): String = Operator.entries.find { feed in it.feeds }?.label ?: feed
 
 /** Sem acentos nem maiúsculas, para a pesquisa. */
-private fun String.plain(): String =
-    Normalizer.normalize(lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
+private fun String.plain(): String = lowercase().let { text ->
+    // Corre para milhares de paragens de cada vez; a maioria dos nomes não tem acentos.
+    if (text.all { it.code < 128 }) text else Normalizer.normalize(text, Normalizer.Form.NFD).replace(ACCENTS, "")
+}
+
+private val ACCENTS = Regex("\\p{Mn}+")
 
 /** Primeiro o nome certo, depois os que começam assim, depois os que têm todas as palavras. */
-fun List<LineInfo>.search(text: String): List<LineInfo> {
+fun List<LineInfo>.search(text: String, operator: Operator? = null): List<LineInfo> {
     val query = text.trim().plain()
+    if (operator != null) return filter { it.id.feed in operator.feeds }.let { if (query.isEmpty()) it else it.search(text) }
     if (query.isEmpty()) {
         // Só as mais usadas: metro, elétrico rápido, barco, Fertagus e os urbanos da CP.
         return filter { it.id.mode != TransitMode.BUS && (it.id.feed != CP_FEED || it.id.name == CP_URBAN) }
@@ -112,12 +119,66 @@ internal fun parseLines(text: String): List<LineInfo> {
     }
 }
 
+/** Uma paragem com o que lá passa, para a encontrar sem andar à procura no mapa. */
+data class StopEntry(val stop: Stop, val operators: List<Operator>, val lines: List<String>) {
+    internal val searchName = stop.name.plain()
+}
+
+internal fun stopsOf(lines: List<LineInfo>): List<StopEntry> {
+    val places = LinkedHashMap<String, PathStop>()
+    val served = HashMap<String, LinkedHashSet<LineId>>()
+    for (line in lines) for (path in line.paths) for (stop in path.stops) {
+        places.putIfAbsent(stop.id, stop)
+        served.getOrPut(stop.id) { LinkedHashSet() } += line.id
+    }
+    return places.values.map { place ->
+        val here = served.getValue(place.id)
+        val operators = Operator.entries.filter { operator -> here.any { it.feed in operator.feeds } }
+        StopEntry(
+            // Nestes dois operadores, o fim do identificador é o número escrito na paragem.
+            Stop(
+                place.id, place.name, place.position,
+                place.id.substringAfter('_').takeIf { Operator.CARRIS in operators || Operator.CARRIS_METROPOLITANA in operators },
+                here.map { it.mode }.toSet(),
+            ),
+            operators,
+            here.map { it.name }.distinct(),
+        )
+    }
+}
+
+private const val MAX_STOPS = 60
+
+/** Pelo nome ou número; sem texto, as mais próximas de [near]. */
+fun List<StopEntry>.findStops(text: String, operator: Operator?, near: LatLon): List<StopEntry> {
+    val query = text.trim().plain()
+    val words = query.split(Regex("\\s+"))
+    return filter { entry ->
+        (operator == null || operator in entry.operators) &&
+            (query.isEmpty() || entry.stop.code == query || words.all { it in entry.searchName })
+    }.map { it to near.distanceTo(it.stop.position) }
+        .sortedWith(compareBy({ query.isNotEmpty() && it.first.stop.code != query }, { it.second }))
+        .take(MAX_STOPS).map { it.first }
+}
+
+/** Em metros; para estas distâncias, basta tratar a Terra como plana. */
+fun LatLon.distanceTo(other: LatLon): Double {
+    val y = (other.lat - lat) * 111_320
+    val x = (other.lon - lon) * 111_320 * cos(Math.toRadians(lat))
+    return hypot(x, y)
+}
+
+data class Catalog(val lines: List<LineInfo>, val stops: List<StopEntry>)
+
 /** As linhas da região, geradas por ferramentas/gerar_linhas.py e incluídas na app. */
 class LineCatalog(private val read: () -> String) {
     private val mutex = Mutex()
-    private var lines: List<LineInfo>? = null
+    private var catalog: Catalog? = null
 
-    suspend fun all(): List<LineInfo> = mutex.withLock {
-        lines ?: withContext(Dispatchers.IO) { parseLines(read()) }.also { lines = it }
+    suspend fun all(): Catalog = mutex.withLock {
+        catalog ?: withContext(Dispatchers.IO) {
+            val lines = parseLines(read())
+            Catalog(lines, stopsOf(lines))
+        }.also { catalog = it }
     }
 }

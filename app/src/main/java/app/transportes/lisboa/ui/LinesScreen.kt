@@ -54,7 +54,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.transportes.lisboa.R
+import app.transportes.lisboa.data.Catalog
 import app.transportes.lisboa.data.LineInfo
+import app.transportes.lisboa.data.Operator
 import app.transportes.lisboa.data.PathStop
 import app.transportes.lisboa.data.Timetable
 import app.transportes.lisboa.data.TimetableEntry
@@ -64,7 +66,7 @@ import app.transportes.lisboa.data.serviceDay
 import java.time.Instant
 
 @Composable
-private fun FullScreen(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+internal fun FullScreen(onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     BackHandler(onBack = onBack)
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding().imePadding(), content = content)
@@ -78,38 +80,63 @@ private fun BackButton(onBack: () -> Unit) {
 
 /** Procurar uma linha pelo nome, em vez de por uma paragem. */
 @Composable
-fun LinesScreen(lines: Load<List<LineInfo>>, onOpen: (LineInfo) -> Unit, onRetry: () -> Unit, onBack: () -> Unit) {
+fun LinesScreen(catalog: Load<Catalog>, onOpen: (LineInfo) -> Unit, onRetry: () -> Unit, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
+    var operator by rememberSaveable { mutableStateOf<Operator?>(null) }
     val focus = LocalFocusManager.current
     FullScreen(onBack) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BackButton(onBack)
-            TextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.weight(1f),
-                label = { Text(stringResource(R.string.lines)) },
-                placeholder = { Text(stringResource(R.string.lines_hint)) },
-                trailingIcon = {
-                    if (query.isNotEmpty()) {
-                        IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) }
-                    }
-                },
-                singleLine = true,
-                colors = TextFieldDefaults.colors(
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                ),
-            )
-        }
-        when (lines) {
+        SearchField(query, { query = it }, R.string.lines, R.string.lines_hint, onBack)
+        OperatorChips(operator) { operator = it }
+        HorizontalDivider()
+        when (catalog) {
             Load.Loading -> LoadingBox()
-            is Load.Failed -> FailedBox(lines.message, onRetry)
+            is Load.Failed -> FailedBox(catalog.message, onRetry)
             is Load.Ready -> {
-                val found = remember(lines, query) { lines.value.search(query) }
+                val found = remember(catalog, query, operator) { catalog.value.lines.search(query, operator) }
                 if (found.isEmpty()) Hint(stringResource(R.string.no_lines))
                 LazyColumn { items(found) { LineRow(it) { focus.clearFocus(); onOpen(it) } } }
             }
+        }
+    }
+}
+
+@Composable
+internal fun SearchField(query: String, onQuery: (String) -> Unit, label: Int, hint: Int, onBack: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        BackButton(onBack)
+        TextField(
+            value = query,
+            onValueChange = onQuery,
+            modifier = Modifier.weight(1f),
+            label = { Text(stringResource(label)) },
+            placeholder = { Text(stringResource(hint)) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { onQuery("") }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) }
+                }
+            },
+            singleLine = true,
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
+            ),
+        )
+    }
+}
+
+/** Um operador de cada vez; tocar no escolhido volta a mostrar todos. */
+@Composable
+internal fun OperatorChips(chosen: Operator?, onChoose: (Operator?) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Operator.entries.forEach { operator ->
+            FilterChip(
+                selected = operator == chosen,
+                onClick = { onChoose(if (operator == chosen) null else operator) },
+                label = { Text(operator.label) },
+            )
         }
     }
 }

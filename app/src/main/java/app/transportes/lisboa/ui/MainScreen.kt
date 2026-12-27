@@ -15,11 +15,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,6 +28,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmarks
+import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Timeline
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Schedule
@@ -43,6 +43,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -63,7 +65,6 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,6 +75,7 @@ import app.transportes.lisboa.data.Place
 import app.transportes.lisboa.data.Ride
 import app.transportes.lisboa.data.SavedItem
 import app.transportes.lisboa.data.SavedTarget
+import app.transportes.lisboa.data.TransitMode
 import app.transportes.lisboa.data.allTags
 import app.transportes.lisboa.data.rides
 import app.transportes.lisboa.map.Covered
@@ -90,7 +92,7 @@ fun MainScreen(viewModel: MainViewModel) {
     val stops by viewModel.stops.collectAsStateWithLifecycle()
 
     val saved by viewModel.saved.collectAsStateWithLifecycle()
-    val lines by viewModel.lines.collectAsStateWithLifecycle()
+    val catalog by viewModel.catalogState.collectAsStateWithLifecycle()
     val sync by viewModel.syncState.collectAsStateWithLifecycle()
 
     var pendingField by rememberSaveable { mutableStateOf<Field?>(null) }
@@ -144,7 +146,7 @@ fun MainScreen(viewModel: MainViewModel) {
     var mapReload by remember { mutableIntStateOf(0) }
     var topHeight by remember { mutableIntStateOf(0) }
     var panelHeight by remember { mutableIntStateOf(0) }
-    val navigationBar = WindowInsets.navigationBars.getBottom(LocalDensity.current)
+    var barHeight by remember { mutableIntStateOf(0) }
     val pointName = stringResource(R.string.point_on_map)
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -157,7 +159,7 @@ fun MainScreen(viewModel: MainViewModel) {
             pins = remember(state.from, state.to, state.me, state.panel) { state.pins() },
             itinerary = state.shownItinerary(),
             focus = state.focus,
-            covered = Covered(topHeight, if (state.panel == Panel.None) navigationBar else panelHeight),
+            covered = Covered(topHeight, if (state.panel == Panel.None) barHeight else panelHeight),
             reloadKey = mapReload,
             onCameraIdle = viewModel::onCameraIdle,
             onStopTap = viewModel::onStopTapped,
@@ -183,6 +185,18 @@ fun MainScreen(viewModel: MainViewModel) {
                 onTime = { showTime = true },
                 onOptions = { showOptions = true },
             )
+            if (state.panel == Panel.None && state.busStopsHidden && !mapFailed) {
+                Surface(onClick = viewModel::zoomToStops, shape = RoundedCornerShape(20.dp), shadowElevation = 4.dp) {
+                    Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.DirectionsBus, null, Modifier.size(18.dp), TransitMode.BUS.color)
+                        Text(
+                            stringResource(R.string.show_bus_stops),
+                            Modifier.padding(start = 8.dp),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                    }
+                }
+            }
             if (mapFailed) {
                 Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.errorContainer) {
                     Row(Modifier.padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -200,7 +214,6 @@ fun MainScreen(viewModel: MainViewModel) {
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .then(if (state.panel == Panel.None) Modifier.navigationBarsPadding() else Modifier)
                     .padding(start = 12.dp, end = 12.dp, bottom = 36.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Bottom,
@@ -219,23 +232,19 @@ fun MainScreen(viewModel: MainViewModel) {
                         )
                     }
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    // Com um painel aberto não há altura para os três botões.
-                    if (state.panel == Panel.None) {
-                        FloatingActionButton(onClick = viewModel::showLines) {
-                            Icon(Icons.Filled.Timeline, stringResource(R.string.lines))
-                        }
-                        FloatingActionButton(onClick = { viewModel.showSaved(true) }) {
-                            Icon(Icons.Filled.Bookmarks, stringResource(R.string.saved))
-                        }
+                FloatingActionButton(onClick = { locate(null) }) {
+                    if (state.locating) {
+                        CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                    } else {
+                        Icon(Icons.Filled.MyLocation, stringResource(R.string.my_location))
                     }
-                    FloatingActionButton(onClick = { locate(null) }) {
-                        if (state.locating) {
-                            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                        } else {
-                            Icon(Icons.Filled.MyLocation, stringResource(R.string.my_location))
-                        }
-                    }
+                }
+            }
+            if (state.panel == Panel.None) {
+                NavigationBar(Modifier.onSizeChanged { barHeight = it.height }) {
+                    BarItem(Icons.Filled.Timeline, R.string.lines_short, viewModel::showLines)
+                    BarItem(Icons.Filled.DirectionsBus, R.string.stops, { viewModel.showStops(true) })
+                    BarItem(Icons.Filled.Bookmarks, R.string.saved, { viewModel.showSaved(true) })
                 }
             }
             AnimatedVisibility(
@@ -269,9 +278,20 @@ fun MainScreen(viewModel: MainViewModel) {
             )
         }
 
+        if (state.showStops) {
+            StopsScreen(
+                catalog = catalog,
+                me = state.me,
+                mapCenter = viewModel.camera.center,
+                onOpen = viewModel::openStop,
+                onLocate = { locate(null) },
+                onRetry = viewModel::loadLines,
+                onBack = { viewModel.showStops(false) },
+            )
+        }
         if (state.showLines) {
             LinesScreen(
-                lines = lines,
+                catalog = catalog,
                 onOpen = viewModel::openLineInfo,
                 onRetry = viewModel::loadLines,
                 onBack = viewModel::hideLines,
@@ -335,6 +355,16 @@ fun MainScreen(viewModel: MainViewModel) {
         )
     }
     if (showAbout) AboutDialog { showAbout = false }
+}
+
+@Composable
+private fun RowScope.BarItem(icon: ImageVector, label: Int, onClick: () -> Unit) {
+    NavigationBarItem(
+        selected = false,
+        onClick = onClick,
+        icon = { Icon(icon, null) },
+        label = { Text(stringResource(label)) },
+    )
 }
 
 private fun UiState.shownItinerary() = when (val p = panel) {

@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import app.transportes.lisboa.R
 import app.transportes.lisboa.TransportesApp
 import app.transportes.lisboa.data.Bounds
+import app.transportes.lisboa.data.Catalog
 import app.transportes.lisboa.data.Cell
 import app.transportes.lisboa.data.Departure
 import app.transportes.lisboa.data.Itinerary
@@ -32,9 +33,11 @@ import app.transportes.lisboa.data.SearchOptionsStore
 import app.transportes.lisboa.data.Stop
 import app.transportes.lisboa.data.Timetable
 import app.transportes.lisboa.data.TimetableStore
+import app.transportes.lisboa.data.TransitMode
 import app.transportes.lisboa.data.TransitousApi
 import app.transportes.lisboa.data.TripSearch
 import app.transportes.lisboa.data.TripTime
+import app.transportes.lisboa.data.distanceTo
 import app.transportes.lisboa.data.itineraryOrder
 import app.transportes.lisboa.data.serviceDay
 import app.transportes.lisboa.data.startOfService
@@ -112,6 +115,9 @@ data class UiState(
     val showSaved: Boolean = false,
     val draft: SaveDraft? = null,
     val showLines: Boolean = false,
+    val showStops: Boolean = false,
+    /** O mapa está longe demais para mostrar paragens de autocarro. */
+    val busStopsHidden: Boolean = true,
     val line: LineView? = null,
     val timetable: TimetableView? = null,
     val focus: Focus? = null,
@@ -163,6 +169,7 @@ class MainViewModel(
 
     fun onCameraIdle(camera: Camera, visible: Bounds) {
         this.camera = camera
+        _state.update { it.copy(busStopsHidden = camera.zoom < STOPS_MIN_ZOOM) }
         if (_stations.value.isEmpty() && stationsJob?.isActive != true) {
             stationsJob = viewModelScope.launch {
                 // Uma falha aqui não incomoda ninguém: tenta-se de novo quando o mapa voltar a mexer.
@@ -178,10 +185,16 @@ class MainViewModel(
             for (cell in missing) {
                 attempt { api.stops(cell) }.onReady { found ->
                     loadedCells[cell] = found
-                    _stops.value = loadedCells.values.flatten().distinctBy { it.id }
+                    showStops()
                 }
             }
         }
+    }
+
+    /** As paragens da lista da app aparecem logo; as que vieram da internet são mais recentes e ganham. */
+    private fun showStops() {
+        val listed = (_catalog.value as? Load.Ready)?.value?.stops.orEmpty().map { it.stop }
+        _stops.value = (loadedCells.values.flatten() + listed).distinctBy { it.id }
     }
 
     fun onStopTapped(stop: Stop) {
@@ -241,8 +254,8 @@ class MainViewModel(
 
     // Linhas e horários
 
-    private val _lines = MutableStateFlow<Load<List<LineInfo>>>(Load.Loading)
-    val lines: StateFlow<Load<List<LineInfo>>> = _lines.asStateFlow()
+    private val _catalog = MutableStateFlow<Load<Catalog>>(Load.Loading)
+    val catalogState: StateFlow<Load<Catalog>> = _catalog.asStateFlow()
 
     private var lineJob: Job? = null
     private var timetableJob: Job? = null
@@ -255,11 +268,35 @@ class MainViewModel(
         loadLines()
     }
 
+    fun showStops(show: Boolean) {
+        _state.update { it.copy(showStops = show) }
+        if (show) loadLines()
+    }
+
+    /** Mostra os próximos a passar em [stop] e leva o mapa até lá. */
+    fun openStop(stop: Stop) {
+        _state.update { it.copy(showStops = false, showSaved = false, focus = Focus(stop.position, abovePanel = true)) }
+        onStopTapped(stop)
+    }
+
+    /** Aproxima o mapa até à paragem de autocarro mais perto do centro, que pode estar no meio do Tejo. */
+    fun zoomToStops() {
+        viewModelScope.launch {
+            val center = camera.center
+            val stops = (attempt { catalog.all() } as? Load.Ready)?.value?.stops.orEmpty()
+            val nearest = stops.filter { TransitMode.BUS in it.stop.modes }.minByOrNull { center.distanceTo(it.stop.position) }
+            _state.update { it.copy(focus = Focus(nearest?.stop?.position ?: center, abovePanel = false)) }
+        }
+    }
+
     fun hideLines() = _state.update { it.copy(showLines = false) }
 
     fun loadLines() {
-        if (_lines.value is Load.Ready) return
-        viewModelScope.launch { _lines.value = attempt { catalog.all() } }
+        if (_catalog.value is Load.Ready) return
+        viewModelScope.launch {
+            _catalog.value = attempt { catalog.all() }
+            showStops()
+        }
     }
 
     fun openLineInfo(line: LineInfo) = _state.update { it.copy(line = LineView(line)) }
@@ -567,16 +604,13 @@ class MainViewModel(
                 openLine(target.ref)
             }
             is SavedTarget.Route -> viewModelScope.launch {
-                val line = (attempt { catalog.all() } as? Load.Ready)?.value?.find { it.id.key == target.line.key }
+                val line = (attempt { catalog.all() } as? Load.Ready)?.value?.lines?.find { it.id.key == target.line.key }
                 _state.update {
                     if (line == null) it.copy(message = R.string.line_gone, showSaved = false)
                     else it.copy(showSaved = false, line = LineView(line))
                 }
             }
-            is SavedTarget.StopPoint -> {
-                _state.update { it.copy(showSaved = false, focus = Focus(target.stop.position, abovePanel = true)) }
-                onStopTapped(target.stop)
-            }
+            is SavedTarget.StopPoint -> openStop(target.stop)
         }
     }
 
@@ -642,6 +676,7 @@ class MainViewModel(
 
     // No fim, para tudo o que usa já estar criado.
     init {
+        loadLines()
         viewModelScope.launch {
             // Só depois de carregar: a lista ainda vazia faria apagar os horários todos.
             if (attempt { store.load() } is Load.Ready) store.items.collectLatest { keepTimetables(it) }

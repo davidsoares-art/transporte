@@ -129,9 +129,9 @@
     <string name="offline_timetable">Sem ligação. Partidas previstas no horário de %1$s.</string>
 
     <string name="sync">Sincronizar guardados</string>
-    <string name="sync_explain">Usa um ficheiro na tua nuvem, por exemplo no Google Drive. No primeiro telemóvel, cria o ficheiro. Nos outros, abre esse mesmo ficheiro. Quem tiver acesso ao ficheiro vê o que guardaste.</string>
-    <string name="sync_create">Criar ficheiro</string>
-    <string name="sync_open">Abrir ficheiro existente</string>
+    <string name="sync_explain">Os guardados ficam iguais em todos os teus telemóveis, através de um ficheiro no teu Google Drive ou noutra nuvem.\n\n1. Toca num dos botões em baixo.\n2. No ecrã que abre, toca no menu ☰ e escolhe o Drive.\n3. Guarda o ficheiro lá. Nos outros telemóveis, abre esse mesmo ficheiro.\n\nO Drive só aparece no menu se a app dele estiver instalada e com a conta iniciada. Quem tiver acesso ao ficheiro vê o que guardaste.</string>
+    <string name="sync_create">Criar ficheiro no Drive</string>
+    <string name="sync_open">Já tenho o ficheiro</string>
     <string name="sync_linked">Ligado a %1$s. Sincroniza ao abrir a app e quando mudas alguma coisa.</string>
     <string name="sync_running">A sincronizar…</string>
     <string name="sync_never">Ainda não sincronizou.</string>
@@ -141,6 +141,19 @@
     <string name="sync_unreadable">Esse ficheiro não é de guardados desta app ou está estragado. Não lhe mexi.</string>
     <string name="sync_no_access">Sem acesso ao ficheiro. Escolhe-o outra vez.</string>
     <string name="sync_failed">Não consegui sincronizar. Verifica a internet; os guardados continuam no telemóvel.</string>
+
+    <string name="lines_short">Linhas</string>
+    <string name="stops">Paragens</string>
+    <string name="stops_hint">Nome ou número da paragem</string>
+    <string name="stops_near_me">Mais perto de ti</string>
+    <string name="stops_near_map">Mais perto do centro do mapa</string>
+    <string name="near_me">Perto de mim</string>
+    <string name="no_stops">Nenhuma paragem com esse nome ou número.</string>
+    <string name="show_bus_stops">Ver paragens de autocarro</string>
+    <string name="sync_drive">Sincronizar com o Google Drive</string>
+    <string name="sync_row_off">Desligado. Toca para configurar.</string>
+    <string name="sync_row_on">Ligado.</string>
+    <string name="sync_row_error">Não sincronizou. Toca para ver porquê.</string>
 
     <string name="about">Sobre os dados</string>
     <string name="about_text">Horários e trajetos: Transitous, com dados abertos da Carris, Metropolitano de Lisboa, CP, Fertagus, Metro Transportes do Sul, Carris Metropolitana e Transtejo Soflusa.\n\nMapa: OpenFreeMap, OpenMapTiles e colaboradores do OpenStreetMap.\n\nEsta app não é oficial. Confirma as viagens importantes junto do operador.</string>

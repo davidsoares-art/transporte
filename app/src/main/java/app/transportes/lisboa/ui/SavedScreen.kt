@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
@@ -79,19 +80,9 @@ fun SavedScreen(
                 IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                 }
-                Text(stringResource(R.string.saved), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                IconButton(onClick = onSync) {
-                    Icon(
-                        when {
-                            sync.error != null -> Icons.Filled.CloudOff
-                            sync.file != null -> Icons.Filled.CloudDone
-                            else -> Icons.Filled.CloudQueue
-                        },
-                        stringResource(R.string.sync),
-                        tint = if (sync.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                    )
-                }
+                Text(stringResource(R.string.saved), style = MaterialTheme.typography.titleLarge)
             }
+            SyncRow(sync, onSync)
             if (tags.isNotEmpty()) {
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
@@ -118,6 +109,38 @@ fun SavedScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SyncRow(sync: SyncState, onClick: () -> Unit) {
+    val failed = sync.error != null
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            when {
+                failed -> Icons.Filled.CloudOff
+                sync.file != null -> Icons.Filled.CloudDone
+                else -> Icons.Filled.CloudQueue
+            },
+            null,
+            tint = if (failed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        )
+        Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
+            Text(stringResource(R.string.sync_drive))
+            Muted(
+                stringResource(
+                    when {
+                        failed -> R.string.sync_row_error
+                        sync.file != null -> R.string.sync_row_on
+                        else -> R.string.sync_row_off
+                    },
+                ),
+            )
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
